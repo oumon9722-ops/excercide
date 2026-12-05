@@ -1,27 +1,19 @@
 
-// 1. Select HTML elements
-const themeBtn = document.getElementById("themeBtn");
-const contactBtn = document.getElementById("contactBtn");
+// Select navigation links
+const navLinks = document.querySelectorAll(".nav-links a");
 
-// 2. Dark / Light Mode
-themeBtn.addEventListener("click", function () {
+// Smooth active navigation
+navLinks.forEach(link => {
+    link.addEventListener("click", function () {
 
-    document.body.classList.toggle("dark");
+        navLinks.forEach(item => {
+            item.classList.remove("active");
+        });
 
-    if (document.body.classList.contains("dark")) {
-        themeBtn.textContent = "☀️";
-    } else {
-        themeBtn.textContent = "🌙";
-    }
+        this.classList.add("active");
 
+    });
 });
 
-// 3. Contact Button
-contactBtn.addEventListener("click", function () {
-
-    alert("Hello! Thank you for visiting my website. 😊");
-
-});
-
-// 4. Welcome Message
-console.log("Welcome to Tola's Personal Website!");
+// Console message
+console.log("Welcome to Tola's Portfolio! 🚀");
