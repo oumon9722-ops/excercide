@@ -4,102 +4,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Tola</title>
+
+    <title>Tola | Personal Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
+    <!-- Navbar -->
     <header>
         <nav class="navbar">
-            <h2 class="logo">Tola<span>.</span></h2>
+            <a href="#" class="logo">tola<span>.</span></a>
 
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#projects">Projects</a></li>
             </ul>
 
-            <button id="themeBtn">🌙</button>
+            <a href="#contact" class="nav-btn">Let's Talk <i class="fas fa-arrow-up-right-from-square"></i></a>
         </nav>
     </header>
 
+    <!-- Hero -->
     <section id="home" class="hero">
+
         <div class="hero-content">
-            <p class="welcome">HELLO, WELCOME TO MY WEBSITE</p>
 
-            <h1>I'm <span>Tola</span></h1>
+            <div class="availability">
+                <span></span> Available for new opportunities
+            </div>
 
-            <h3>ICT Trainer & Future Developer</h3>
+            <p class="intro">HELLO, I'M TOLA 👋</p>
 
-            <p>
-                I love technology, programming, and learning
-                new things. Welcome to my personal website!
+            <h1>
+                Building ideas<br>
+                into <span>digital</span><br>
+                experiences.
+            </h1>
+
+            <p class="hero-description">
+                ICT Trainer, Technology Enthusiast, and
+                Aspiring Software Developer. I enjoy learning,
+                creating, and turning ideas into reality.
             </p>
 
-            <a href="#about" class="btn">Discover More</a>
-        </div>
+            <div class="hero-buttons">
+                <a href="#about" class="primary-btn">Explore My Profile <i class="fas fa-arrow-right"></i></a>
 
-        <div class="profile">
-            <div class="profile-circle">
-                👨‍💻
+                <a href="#contact" class="secondary-btn">Contact Me</a>
             </div>
+
+            <div class="social-links">
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+
         </div>
-    </section>
 
-    <section id="about" class="about section">
-        <h2>About <span>Me</span></h2>
+        <div class="hero-image">
 
-        <p>
-            My name is Tola. I am passionate about Information
-            Technology and Software Development.
+            <div class="image-card">
+                <div class="avatar">
+                    <i class="fas fa-user-astronaut"></i>
+                </div>
 
-            I enjoy teaching computer skills, exploring new
-            technologies, and building creative applications.
+                <div class="floating-tag tag-one">
+                    <i class="fas fa-code"></i> Developer
+                </div>
 
-            My goal is to become a professional software developer
-            and create useful solutions for people.
-        </p>
-    </section>
+                <div class="floating-tag tag-two">
+                    <i class="fas fa-lightbulb"></i> Creative Thinker
+                </div>
+            </div>
 
-    <section id="skills" class="skills section">
-        <h2>My <span>Skills</span></h2>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
 
-        <div class="skill-container">
-            <div class="skill-card">HTML</div>
-            <div class="skill-card">CSS</div>
-            <div class="skill-card">JavaScript</div>
-            <div class="skill-card">Dart</div>
-            <div class="skill-card">Flutter</div>
-            <div class="skill-card">Laravel</div>
         </div>
+
     </section>
 
-    <section class="hobbies section">
-        <h2>My <span>Interests</span></h2>
+    <!-- About -->
+    <section id="about" class="section">
 
-        <div class="hobby-container">
-            <div class="hobby-card">💻 Programming</div>
-            <div class="hobby-card">📚 Learning</div>
-            <div class="hobby-card">🎨 Designing</div>
-            <div class="hobby-card">🤖 Technology</div>
+        <div class="section-heading">
+            <p>GET TO KNOW ME</p>
+            <h2>About <span>Me</span></h2>
         </div>
+
+        <div class="about-content">
+
+            <div class="about-card">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Who I Am</h3>
+                <p>
+                    My name is Tola. I am passionate about
+                    Information Technology, education, and
+                    software development.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>What I Do</h3>
+                <p>
+                    I teach computer skills, explore programming,
+                    and develop my knowledge in web and mobile
+                    application development.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <i class="fas fa-rocket"></i>
+                <h3>My Goal</h3>
+                <p>
+                    To become a professional software developer
+                    and build meaningful digital solutions
+                    that help people.
+                </p>
+            </div>
+
+        </div>
+
     </section>
 
-    <section id="contact" class="contact section">
-        <h2>Contact <span>Me</span></h2>
+    <!-- Skills -->
+    <section id="skills" class="section skills-section">
 
-        <p>Feel free to connect with me!</p>
+        <div class="section-heading">
+            <p>WHAT I'M LEARNING</p>
+            <h2>My Technical <span>Skills</span></h2>
+        </div>
 
-        <button class="btn" id="contactBtn">
-            Say Hello 👋
-        </button>
+        <div class="skills-grid">
+
+            <div class="skill">
+                <i class="fab fa-html5"></i>
+                <h3>HTML</h3>
+                <p>Web Structure</p>
+            </div>
+
+            <div class="skill">
+                <i class="fab fa-css3-alt"></i>
+                <h3>CSS</h3>
+                <p>Web Design</p>
+            </div>
+
+            <div class="skill">
+                <i class="fab fa-js"></i>
+                <h3>JavaScript</h3>
+                <p>Web Interaction</p>
+            </div>
+
+            <div class="skill">
+                <i class="fas fa-code"></i>
+                <h3>Dart</h3>
+                <p>Programming</p>
+            </div>
+
+            <div class="skill">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Flutter</h3>
+                <p>Mobile Development</p>
+            </div>
+
+            <div class="skill">
+                <i class="fab fa-laravel"></i>
+                <h3>Laravel</h3>
+                <p>Backend Development</p>
+            </div>
+
+        </div>
+
     </section>
 
+    <!-- Projects -->
+    <section id="projects" class="section">
+
+        <div class="section-heading">
+            <p>MY CREATIVE WORK</p>
+            <h2>Featured <span>Projects</span></h2>
+        </div>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Personal Portfolio</h3>
+                <p>A personal website introducing my skills and interests.</p>
+                <span>HTML • CSS • JavaScript</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Smart Agriculture App</h3>
+                <p>A mobile application concept for Cambodian farmers.</p>
+                <span>Flutter • Laravel</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>Learning Projects</h3>
+                <p>Programming exercises and experiments in software development.</p>
+                <span>Dart • JavaScript</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+
+        <p>HAVE A PROJECT IN MIND?</p>
+
+        <h2>Let's create something<br><span>amazing together.</span></h2>
+
+        <a href="mailto:your-email@example.com" class="primary-btn">
+            Get In Touch <i class="fas fa-paper-plane"></i>
+        </a>
+
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>© 2026 Tola. All Rights Reserved.</p>
+        <p>© 2026 Tola. Designed & Built with ❤️</p>
+        <a href="#home">Back to top ↑</a>
     </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
