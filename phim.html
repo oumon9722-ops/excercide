@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitra Sreyphim (ចិត្រា ស្រីភីម) — Personal Portfolio & About Me</title>
+    <!-- Google Fonts: Inter & Noto Sans Khmer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind Configuration for Dark Mode & Font -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Khmer', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Logo -->
+                <a href="#" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <span class="w-8 h-8 rounded-xl bg-primary-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">CS</span>
+                    <span>Chitra Sreyphim</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors py-2">About</a>
+                    <a href="#skills" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors py-2">Skills</a>
+                    <a href="#experience" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors py-2">Experience & Projects</a>
+                    <a href="#contact" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors py-2">Contact</a>
+                </nav>
+
+                <!-- Theme Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <i id="theme-icon" class="fas fa-moon text-base"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                        <i class="fas fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+            <a href="#experience" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience & Projects</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-24">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 pt-4">
+            <!-- Hero Text Content -->
+            <div class="flex-1 text-center md:text-left space-y-6">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-200 dark:border-primary-800 text-primary-700 dark:text-primary-300 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Educator • Founder • IT Specialist
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium">
+                        <i class="fas fa-location-dot text-primary-500"></i>
+                        <span>Battambang, Cambodia</span>
+                    </div>
+                </div>
+
+                <!-- Name & Khmer Accent -->
+                <div class="space-y-2">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-400">Chitra Sreyphim</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-semibold text-primary-600 dark:text-primary-400 tracking-wide">
+                        ចិត្រា ស្រីភីម
+                    </p>
+                </div>
+
+                <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                    Computer Teacher, School Founder & IT / Networking Enthusiast based in Cambodia—empowering young learners through digital literacy and building reliable enterprise IT systems.
+                </p>
+
+                <!-- Call to Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+                    <a href="#contact" class="px-6 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-semibold shadow-lg shadow-primary-500/25 transition-all hover:-translate-y-0.5">
+                        Get in Touch
+                    </a>
+                    <a href="#experience" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold transition-all hover:-translate-y-0.5">
+                        Explore My Work
+                    </a>
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex items-center justify-center md:justify-start gap-3 pt-2">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                        <i class="fab fa-github text-lg"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                        <i class="fab fa-linkedin-in text-lg"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                        <i class="fab fa-facebook-f text-lg"></i>
+                    </a>
+                    <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="p-3 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                        <i class="fab fa-telegram-plane text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Photo Placeholder -->
+            <div class="relative group">
+                <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-primary-600 to-indigo-400 opacity-30 blur-lg group-hover:opacity-50 transition-opacity duration-500"></div>
+                <div class="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-3xl overflow-hidden border-4 border-white dark:border-slate-900 shadow-xl bg-slate-200 dark:bg-slate-800">
+                    <!-- Replace the src URL below with Chitra Sreyphim's headshot -->
+                    <img 
+                        src="https://placehold.co/600x600/4f46e5/ffffff?text=CS" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/600x600/334155/f8fafc?text=CS';" 
+                        alt="Profile Photo of Chitra Sreyphim" 
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME BIO SECTION -->
+        <section id="about" class="scroll-mt-24">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">About Me</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Bridging Technology Education, System Administration & Creative Design</h2>
+                </div>
+
+                <!-- Bio Paragraphs -->
+                <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+                    <p>
+                        សួស្តី! I'm <strong>Chitra Sreyphim (ចិត្រា ស្រីភីម)</strong>, an educator, school founder, and IT specialist driven by a passion for making technology accessible, engaging, and practical for the next generation of learners in Cambodia.
+                    </p>
+                    <p>
+                        As the Founder and Director of <strong>Innovate-Ed School (សាលា អាយ អ៊ី អេស)</strong>, I lead curriculum innovation, school branding, and modern digital learning programs. Alongside leading Innovate-Ed, I teach computer literacy—including Microsoft Word, Excel, and PowerPoint—to young students at <strong>MiKids International School (សាលាអន្តរជាតិ MIKIDS)</strong>, blending hands-on practice with gamified educational activities.
+                    </p>
+                    <p>
+                        In addition to teaching, I pursue advanced studies in computer networking and system administration at the <strong>Royal University of Battambang</strong>, where I build enterprise Windows Server infrastructures, automate educational workflows with Python, and explore cybersecurity and AI research.
+                    </p>
+                </div>
+
+                <!-- Quick Highlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                        <div class="text-xl sm:text-2xl font-extrabold text-primary-600 dark:text-primary-400">Founder</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">Innovate-Ed School (សាលា អាយ អ៊ី អេស)</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                        <div class="text-xl sm:text-2xl font-extrabold text-primary-600 dark:text-primary-400">Educator</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">MiKids International School</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                        <div class="text-xl sm:text-2xl font-extrabold text-primary-600 dark:text-primary-400">Battambang</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">Cambodia • Royal University of Battambang</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS & INTERESTS SECTION -->
+        <section id="skills" class="scroll-mt-24 space-y-8">
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Capabilities & Passions</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Skills & Interests</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Technical & Teaching Skills Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center">
+                            <i class="fas fa-server text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Technical & Teaching Skills</h3>
+                    </div>
+
+                    <!-- Skill Tags -->
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Microsoft Office Suite (Word, Excel, PowerPoint)</span>
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Computer Networking & Windows Server 2022</span>
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Active Directory, DHCP & GPO</span>
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Linux & Virtualization (VMware, UTM)</span>
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Python Automation (openpyxl, python-docx)</span>
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Cybersecurity Fundamentals (Nmap, Wireshark)</span>
+                        <span class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Graphic Design & Video Editing (Canva Pro, Figma)</span>
+                    </div>
+                </div>
+
+                <!-- Interests & Creative Pursuits Card -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Interests & Creative Pursuits</h3>
+                    </div>
+
+                    <!-- Interest Items -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                            <i class="fas fa-gamepad text-primary-500"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Gamified Educational Content</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                            <i class="fas fa-video text-rose-500"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Instructional Video Production</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                            <i class="fas fa-pen-nib text-amber-500"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">UI/UX Prototyping</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                            <i class="fas fa-brain text-emerald-500"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">AI & Deep Learning Research</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                            <i class="fas fa-fire text-orange-500"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Mobile Gaming (Free Fire MAX)</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60">
+                            <i class="fas fa-headphones text-indigo-500"></i>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Lofi & Chill EDM Beats</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EXPERIENCE & PROJECTS SHOWCASE -->
+        <section id="experience" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Leadership, Teaching & Technical Labs</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Experience & Projects</h2>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all">All</button>
+                    <button data-filter="experience" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Experience</button>
+                    <button data-filter="project" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Projects</button>
+                </div>
+            </div>
+
+            <!-- Showcase Grid -->
+            <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Experience - Innovate-Ed School -->
+                <article data-category="experience" class="showcase-item bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 mb-2">Experience • Leadership</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Founder & Director</h3>
+                                <p class="text-sm font-medium text-primary-600 dark:text-primary-400">Innovate-Ed School (សាលា អាយ អ៊ី អេស)</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-primary-50 dark:bg-primary-950/60 flex items-center justify-center text-primary-600 dark:text-primary-400 shrink-0">
+                                <i class="fas fa-school"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Founded and manage an innovative educational institution, overseeing curriculum development, branding, and digital learning initiatives tailored for modern students.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Curriculum Design</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">School Management</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">EdTech</span>
+                    </div>
+                </article>
+
+                <!-- Card 2: Experience - MiKids International School -->
+                <article data-category="experience" class="showcase-item bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 mb-2">Experience • Education</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Computer Teacher</h3>
+                                <p class="text-sm font-medium text-primary-600 dark:text-primary-400">MiKids International School (សាលាអន្តរជាតិ MIKIDS)</p>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-primary-50 dark:bg-primary-950/60 flex items-center justify-center text-primary-600 dark:text-primary-400 shrink-0">
+                                <i class="fas fa-chalkboard-user"></i>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Instructing primary and young learners in practical digital skills, Microsoft Office applications (Word, Excel, PowerPoint), and interactive gamified lessons.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MS Office</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Digital Literacy</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Gamified Learning</span>
+                    </div>
+                </article>
+
+                <!-- Card 3: Project - Enterprise Network & Active Directory Lab -->
+                <article data-category="project" class="showcase-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                        <img 
+                            src="https://placehold.co/800x450/4f46e5/ffffff?text=Windows+Server+2022+%26+AD+Lab" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/334155/f8fafc?text=Enterprise+Network+Lab';" 
+                            alt="Enterprise Network & Active Directory Lab" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-slate-950/90 text-slate-800 dark:text-slate-200 backdrop-blur-sm">IT Infrastructure</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Enterprise Network & Active Directory Lab</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Configured Windows Server 2022 DHCP reservations, Active Directory Group Policy Objects (GPO), and automated software deployments at the Royal University of Battambang.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Windows Server 2022</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Active Directory</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">DHCP & GPO</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Project - Python Document & Grading Automation -->
+                <article data-category="project" class="showcase-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                        <img 
+                            src="https://placehold.co/800x450/0ea5e9/ffffff?text=Python+Workflow+Automation" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/334155/f8fafc?text=Python+Automation';" 
+                            alt="Python Document & Grading Automation" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-slate-950/90 text-slate-800 dark:text-slate-200 backdrop-blur-sm">EdTech Automation</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Python Document & Grading Automation</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Built custom Python scripts (<code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">openpyxl</code> & <code class="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">python-docx</code>) to programmatically generate formatted student assignments, Excel datasets, and evaluation rubrics.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">openpyxl</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">python-docx</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: Project - Cybersecurity & Packet Analysis Labs -->
+                <article data-category="project" class="showcase-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                        <img 
+                            src="https://placehold.co/800x450/10b981/ffffff?text=Cybersecurity+%26+Packet+Analysis" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/334155/f8fafc?text=Cybersecurity+Labs';" 
+                            alt="Cybersecurity & Packet Analysis Labs" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-slate-950/90 text-slate-800 dark:text-slate-200 backdrop-blur-sm">Network Security</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Cybersecurity & Packet Analysis Labs</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Conducted network reconnaissance, SHA-256 file integrity checks, and deep packet traffic inspection using Nmap, Wireshark, and Netcat in isolated virtual environments.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Nmap</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Wireshark</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Netcat & SHA-256</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: Project - Crop Leaf Disease Detection Research -->
+                <article data-category="project" class="showcase-item group bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col">
+                    <div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 relative">
+                        <img 
+                            src="https://placehold.co/800x450/6366f1/ffffff?text=AI+%26+Explainable+Deep+Learning" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x450/334155/f8fafc?text=AI+Research';" 
+                            alt="Crop Leaf Disease Detection Research" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-slate-950/90 text-slate-800 dark:text-slate-200 backdrop-blur-sm">AI & XAI Research</span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Crop Leaf Disease Detection Research</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Explored Deep Learning computer vision architectures (CNN, ResNet, MobileNet) paired with Explainable AI techniques (Grad-CAM, LIME) for transparent agricultural diagnostics.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">CNN / ResNet / MobileNet</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Grad-CAM & LIME</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+                    <!-- Left Column: Direct Info & Copy Email -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-primary-600 dark:text-primary-400">Contact</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Let's connect</h2>
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Interested in educational collaboration, IT & networking projects, or learning more about Innovate-Ed School? Reach out anytime!
+                            </p>
+                        </div>
+
+                        <!-- Copy Email Card -->
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 space-y-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Direct Email</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="email-text" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white truncate">chitra.sreyphim@example.com</span>
+                                <button id="copy-email-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs font-semibold transition-all active:scale-95">
+                                    <i id="copy-icon" class="far fa-copy"></i>
+                                    <span id="copy-label">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Location Card -->
+                        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Location</span>
+                                <span class="text-sm font-semibold text-slate-900 dark:text-white">Battambang, Cambodia</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Message Form -->
+                    <form id="contact-form" class="lg:col-span-3 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="space-y-1.5">
+                                <label for="sender-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Your Name</label>
+                                <input type="text" id="sender-name" name="name" required placeholder="Sokha Chan" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                            <div class="space-y-1.5">
+                                <label for="sender-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Your Email</label>
+                                <input type="email" id="sender-email" name="email" required placeholder="sokha@example.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="sender-message" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Message</label>
+                            <textarea id="sender-message" name="message" rows="4" required placeholder="Write your message for Chitra Sreyphim..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-semibold shadow-lg shadow-primary-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>© <span id="current-year"></span> Chitra Sreyphim (ចិត្រា ស្រីភីម). All rights reserved.</p>
+            <p>Battambang, Cambodia • Innovate-Ed School</p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 2. Light / Dark Mode Toggle Logic
+            const htmlElement = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+
+            // Initialize theme from localStorage or system preference
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                htmlElement.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = htmlElement.classList.toggle('dark');
+                if (isDark) {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('portfolio-theme', 'dark');
+                } else {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('portfolio-theme', 'light');
+                }
+            });
+
+            // 3. Mobile Navigation Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking a link
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 4. Projects & Experience Category Filter
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const showcaseItems = document.querySelectorAll('.showcase-item');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset button active states
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                        b.classList.add('text-slate-600', 'dark:text-slate-400');
+                    });
+                    // Highlight clicked button
+                    btn.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+                    const filterValue = btn.getAttribute('data-filter');
+                    showcaseItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 5. Copy Email Button (Using safe fallback for iframe environments)
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const emailText = document.getElementById('email-text').textContent.trim();
+            const copyLabel = document.getElementById('copy-label');
+            const copyIcon = document.getElementById('copy-icon');
+
+            copyEmailBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    copyLabel.textContent = 'Copied!';
+                    copyIcon.className = 'fas fa-check';
+                    showToast('Email address copied to clipboard!', 'success');
+                    setTimeout(() => {
+                        copyLabel.textContent = 'Copy';
+                        copyIcon.className = 'far fa-copy';
+                    }, 2500);
+                } catch (err) {
+                    showToast('Could not copy email automatically.', 'error');
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // 6. Interactive Contact Form Submission
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('sender-name').value.trim();
+                showToast(`Thanks ${name}! Your message to Chitra Sreyphim has been sent.`, 'success');
+                contactForm.reset();
+            });
+        });
+
+        // Custom Toast Notification Function (Replaces alert)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' 
+                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' 
+                : 'bg-primary-600 text-white';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-circle-check text-emerald-400 dark:text-emerald-600' : 'fa-circle-info'}"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            // Remove after 3.5 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
