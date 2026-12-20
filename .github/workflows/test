@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>វគ្គសិក្សា Office ទាំង ៣ (Word, Excel & PowerPoint 20-Exercise Quest)</title>
+  <!-- Tailwind CSS for responsive layout & clean styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Moul, Battambang, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Moul&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --word-blue: #2B579A;
+      --excel-green: #217346;
+      --ppt-orange: #D24726;
+    }
+
+    body {
+      font-family: 'Battambang', 'Inter', sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #fff7ed 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.75;
+    }
+
+    .font-khmer-title {
+      font-family: 'Moul', 'Battambang', serif;
+      line-height: 1.65;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', 'Battambang', monospace;
+    }
+
+    /* Tactile 3D Arcade Buttons */
+    .btn-arcade {
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16), 0 8px 16px rgba(0, 0, 0, 0.08);
+    }
+    .btn-arcade:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+    .btn-arcade:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes shakeChaos {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-1.1deg); }
+      75% { transform: rotate(1.1deg); }
+    }
+    .animate-chaos {
+      animation: shakeChaos 0.45s ease-in-out infinite;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .animate-slide-in {
+      animation: slideInRight 0.55s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#2B579A] via-[#217346] to-[#D24726] flex items-center justify-center text-2xl text-white shadow-md shrink-0">
+          🎓
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-lg font-khmer-title text-slate-900 leading-snug" data-i18n="appTitle">
+            វគ្គសិក្សា Office ទាំង ៣
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold" data-i18n="appSubtitle">
+            បេសកកម្ម ២០ លំហាត់៖ Word, Excel & PowerPoint
+          </p>
+        </div>
+      </div>
+
+      <!-- Right HUD: XP, Streak, Stars, Progress, Lang Toggle, Sound, Reset -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-bold text-amber-900 flex items-center gap-1">
+          <span>⚡ XP:</span>
+          <span id="hudXp">0</span>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-orange-50 border border-orange-200 text-xs sm:text-sm font-bold text-orange-700 flex items-center gap-1">
+          <span>🔥</span>
+          <span id="hudStreak">0</span>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-800 flex items-center gap-1">
+          <span id="hudStars">☆☆☆</span>
+          <span id="hudCount">0/20</span>
+        </div>
+
+        <!-- Instant Khmer / English Switcher -->
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="btn-arcade px-3.5 py-2 rounded-xl bg-indigo-50 border-2 border-indigo-200 text-indigo-800 font-bold text-xs sm:text-sm flex items-center gap-1.5" title="ប្តូរភាសា / Switch Language">
+          <span>🌐</span>
+          <span id="langBadge">ខ្មែរ / EN</span>
+        </button>
+
+        <!-- Sound Mute Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="btn-arcade p-2.5 rounded-xl bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold text-sm flex items-center justify-center" title="សំឡេង / Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+
+        <!-- Reset Progress Button -->
+        <button onclick="openResetConfirm()" class="btn-arcade px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm flex items-center gap-1" title="ចាប់ផ្តើមម្តងទៀត / Reset Progress">
+          <span>🔄</span>
+          <span class="hidden md:inline" data-i18n="resetBtn">ចាប់ផ្តើមម្តងទៀត</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Reset Confirmation Banner (No native confirm() used) -->
+  <div id="resetConfirmBanner" class="hidden bg-rose-600 text-white px-4 py-3 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm font-bold" data-i18n="resetConfirmMsg">
+        ⚠️ តើអ្នកពិតជាចង់លុបពិន្ទុ និងចាប់ផ្តើមលំហាត់ទាំង ២០ ឡើងវិញមែនទេ?
+      </p>
+      <div class="flex items-center gap-2">
+        <button onclick="confirmResetProgress()" class="px-4 py-1.5 rounded-xl bg-white text-rose-700 font-bold text-xs sm:text-sm shadow">
+          <span data-i18n="confirmYes">បាទ/ចាស លុបឡើងវិញ</span>
+        </button>
+        <button onclick="closeResetConfirm()" class="px-4 py-1.5 rounded-xl bg-rose-800 text-white font-bold text-xs sm:text-sm">
+          <span data-i18n="confirmNo">បោះបង់</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7 space-y-6">
+
+    <!-- =========================================================
+         TOP COURSE FILTER TABS & 20-NODE PROGRESS MAP
+    ========================================================== -->
+    <section class="bg-white/95 backdrop-blur-sm rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200 space-y-4">
+      <!-- 4 Course Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tab-all" onclick="setCourseFilter('all')" class="btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-800 text-white" data-i18n="tabAll">
+            ទាំងអស់ (20)
+          </button>
+          <button id="tab-word" onclick="setCourseFilter('word')" class="btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-blue-50 text-[#2B579A] border border-[#2B579A]/30" data-i18n="tabWord">
+            📘 Word (1-7)
+          </button>
+          <button id="tab-excel" onclick="setCourseFilter('excel')" class="btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-50 text-[#217346] border border-[#217346]/30" data-i18n="tabExcel">
+            📗 Excel (8-14)
+          </button>
+          <button id="tab-ppt" onclick="setCourseFilter('ppt')" class="btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-orange-50 text-[#D24726] border border-[#D24726]/30" data-i18n="tabPpt">
+            📙 PowerPoint (15-20)
+          </button>
+        </div>
+
+        <!-- Course Completion Summary Badges -->
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span id="badgeWordCount" class="px-2.5 py-1 rounded-lg bg-blue-100 text-[#2B579A]">Word: 0/7</span>
+          <span id="badgeExcelCount" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-[#217346]">Excel: 0/7</span>
+          <span id="badgePptCount" class="px-2.5 py-1 rounded-lg bg-orange-100 text-[#D24726]">PPT: 0/6</span>
+        </div>
+      </div>
+
+      <!-- 20-Node Visual Progress Map -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+          <span data-i18n="mapLabel">ផែនទីបេសកកម្មទាំង ២០ លំហាត់ (ចុចលើលេខដើម្បីផ្លាស់ទី)៖</span>
+          <span id="mapPercentText">0%</span>
+        </div>
+        <div id="nodeMapContainer" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-20 gap-1.5">
+          <!-- 20 nodes injected dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACTIVE EXERCISE STAGE (WORD / EXCEL / POWERPOINT SIMULATORS)
+    ========================================================== -->
+    <section id="exerciseStageCard" class="view-enter bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-[#2B579A]/40 space-y-6">
+      <!-- Top Exercise Meta Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div id="courseAppIcon" class="w-12 h-12 rounded-2xl bg-[#2B579A] text-white text-2xl font-bold flex items-center justify-center shadow shrink-0">
+            W
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="courseBadgeLabel" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#2B579A]">
+                វគ្គទី ១៖ Microsoft Word
+              </span>
+              <span id="exerciseStepLabel" class="text-xs sm:text-sm font-bold text-slate-500">
+                លំហាត់ទី ១ / ២០
+              </span>
+            </div>
+            <h2 id="exerciseTitleText" class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
+              ចំណងជើងឯកសារ និងការតម្រឹមកណ្តាល (Ctrl+E)
+            </h2>
+          </div>
+        </div>
+
+        <!-- Hint & Navigation Buttons -->
+        <div class="flex items-center gap-2">
+          <button onclick="prevExercise()" id="btnPrevEx" class="btn-arcade px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">
+            ⬅️
+          </button>
+          <button onclick="toggleHintBox()" class="btn-arcade px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm border border-amber-300 flex items-center gap-1.5">
+            <span>💡</span>
+            <span data-i18n="hintBtn">ព័ត៌មានជំនួយ (Hint)</span>
+          </button>
+          <button onclick="nextExercise()" id="btnNextEx" class="btn-arcade px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">
+            ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- Mascot Storyline & Hint Box -->
+      <div id="storyBannerBox" class="p-4 sm:p-5 rounded-2xl bg-blue-50/90 border border-blue-200 flex items-start gap-4">
+        <div id="mascotAvatar" class="text-4xl sm:text-5xl animate-float shrink-0">🐱💻</div>
+        <div class="flex-1 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="mascotNameTag" class="px-2.5 py-0.5 rounded-md bg-[#2B579A] text-white text-xs font-bold">
+              ឆ្មាក្បាលខូច «អាម៉ាប់»
+            </span>
+            <span id="solvedPill" class="hidden px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-bold" data-i18n="solvedTag">
+              ✅ បំពេញរួចរាល់!
+            </span>
+          </div>
+          <p id="storyPromptText" class="text-slate-800 font-bold text-base sm:text-lg leading-relaxed"></p>
+
+          <!-- Collapsible Hint Box -->
+          <div id="hintDrawer" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-semibold"></div>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           SIMULATOR A: MICROSOFT WORD LIVE RIBBON & PAGE (EX 1-7)
+      ======================================================== -->
+      <div id="simWordArea" class="space-y-5">
+        <div class="rounded-2xl border-2 border-slate-300 bg-slate-100 overflow-hidden shadow-inner">
+          <!-- Mock Word Title Bar -->
+          <div class="bg-[#2B579A] text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-white/20 font-bold">W</span>
+              <span id="wordDocFileName">កិច្ចការសិស្ស_មេរៀនទី១.docx — Microsoft Word</span>
+            </div>
+            <span id="wordStatusChip" class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-bold text-[11px]">
+              ⚠️ ត្រូវការជួសជុល
+            </span>
+          </div>
+
+          <!-- Mock Word Ribbon Toolbar -->
+          <div class="bg-slate-50 border-b border-slate-300 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-700 font-semibold">
+            <span id="rib-save" class="px-2 py-1 rounded border border-slate-300 bg-white">💾 Save (Ctrl+S)</span>
+            <span id="rib-undo" class="px-2 py-1 rounded border border-slate-300 bg-white">↩️ Undo (Ctrl+Z)</span>
+            <span id="rib-bold" class="px-2 py-1 rounded border border-slate-300 bg-white font-black">B (Ctrl+B)</span>
+            <span id="rib-center" class="px-2 py-1 rounded border border-slate-300 bg-white">≡ Center (Ctrl+E)</span>
+            <span id="rib-select" class="px-2 py-1 rounded border border-slate-300 bg-white">📑 Select All (Ctrl+A)</span>
+            <span id="rib-copy" class="px-2 py-1 rounded border border-slate-300 bg-white">📋 Copy/Paste (Ctrl+C/V)</span>
+            <span id="rib-find" class="px-2 py-1 rounded border border-slate-300 bg-white">🔍 Find/Replace (Ctrl+H)</span>
+          </div>
+
+          <!-- Mock Word Document Paper -->
+          <div class="p-4 sm:p-6 bg-slate-200/70">
+            <div id="wordPageContent" class="max-w-2xl mx-auto bg-white p-5 sm:p-7 rounded-xl shadow border border-slate-300 min-h-[145px] flex flex-col justify-center transition-all duration-300">
+              <!-- Live document HTML injected here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Multiple-Choice Action Buttons -->
+        <div id="wordOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- =======================================================
+           SIMULATOR B: MICROSOFT EXCEL LIVE GRID A1:E7 (EX 8-14)
+      ======================================================== -->
+      <div id="simExcelArea" class="hidden space-y-5">
+        <div class="rounded-2xl border-2 border-[#217346]/40 overflow-hidden bg-white shadow-sm">
+          <!-- Mock Excel Title Bar -->
+          <div class="bg-[#217346] text-white px-4 py-2 flex items-center justify-between text-xs font-semibold">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-white/20 font-bold">X</span>
+              <span>តារាងគ្រប់គ្រងហាងនំ និងពិន្ទុសិស្ស.xlsx — Microsoft Excel</span>
+            </div>
+            <span id="excelStatusChip" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold text-[11px]">
+              🧮 រង់ចាំរូបមន្ត
+            </span>
+          </div>
+
+          <!-- Interactive fx Formula Bar -->
+          <div class="flex flex-wrap items-center gap-2 bg-slate-100 px-3 py-2.5 border-b border-slate-300 text-xs sm:text-sm">
+            <span id="excelActiveCellBadge" class="px-3 py-1 bg-white border border-slate-300 rounded-lg font-mono-code font-bold text-[#217346] shadow-2xs">
+              D2
+            </span>
+            <span class="font-serif italic font-bold text-[#217346] text-base px-1">fx</span>
+            <input
+              id="excelFormulaInput"
+              type="text"
+              onkeydown="if(event.key==='Enter') runExcelFormula()"
+              placeholder="=B2*C2"
+              class="flex-1 min-w-[180px] bg-white border-2 border-slate-300 focus:border-[#217346] focus:outline-none rounded-lg px-3 py-1.5 font-mono-code text-slate-900 font-bold"
+            />
+            <button onclick="runExcelFormula()" class="btn-arcade px-4 py-1.5 rounded-xl bg-[#217346] text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+              <span>▶</span>
+              <span data-i18n="runFormulaBtn">គណនា (Enter)</span>
+            </button>
+          </div>
+
+          <!-- Interactive Spreadsheet Grid A1:E7 -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-center border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-200 text-slate-700 font-bold">
+                  <th class="border border-slate-300 py-1.5 px-2 w-10"></th>
+                  <th class="border border-slate-300 py-1.5 px-3">A</th>
+                  <th class="border border-slate-300 py-1.5 px-3">B</th>
+                  <th class="border border-slate-300 py-1.5 px-3">C</th>
+                  <th class="border border-slate-300 py-1.5 px-3">D</th>
+                  <th class="border border-slate-300 py-1.5 px-3">E</th>
+                </tr>
+              </thead>
+              <tbody id="excelGridBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick-Insert Formula Chips -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-slate-500 block" data-i18n="excelChipsHint">
+            ចុចលើបន្ទះរូបមន្តខាងក្រោមដើម្បីបញ្ចូលទៅក្នុងប្រអប់ fx ភ្លាមៗ (ឬវាយបញ្ចូលដោយផ្ទាល់)៖
+          </span>
+          <div id="excelChipsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- =======================================================
+           SIMULATOR C: MICROSOFT POWERPOINT LIVE SLIDE DECK (EX 15-20)
+      ======================================================== -->
+      <div id="simPptArea" class="hidden space-y-5">
+        <div class="rounded-2xl border-2 border-slate-300 bg-slate-900 overflow-hidden shadow-inner">
+          <!-- Mock PowerPoint Title Bar -->
+          <div class="bg-[#D24726] text-white px-4 py-2 flex items-center justify-between text-xs font-semibold">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-white/20 font-bold">P</span>
+              <span>បទបង្ហាញវិទ្យាសាស្ត្រ និងបច្ចេកវិទ្យា.pptx — Microsoft PowerPoint</span>
+            </div>
+            <span id="pptStatusChip" class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 font-bold text-[11px]">
+              💥 ស្លាយរញ៉េរញ៉ៃ
+            </span>
+          </div>
+
+          <!-- Mock PowerPoint Ribbon -->
+          <div class="bg-slate-800 border-b border-slate-700 px-3 py-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-200 font-semibold">
+            <span id="prib-design" class="px-2 py-1 rounded bg-slate-700 border border-slate-600">🎨 Design</span>
+            <span id="prib-new" class="px-2 py-1 rounded bg-slate-700 border border-slate-600">➕ New Slide (Ctrl+M)</span>
+            <span id="prib-insert" class="px-2 py-1 rounded bg-slate-700 border border-slate-600">🖼️ Insert Pictures</span>
+            <span id="prib-trans" class="px-2 py-1 rounded bg-slate-700 border border-slate-600">✨ Transitions</span>
+            <span id="prib-anim" class="px-2 py-1 rounded bg-slate-700 border border-slate-600">🎯 Animations</span>
+            <span id="prib-show" class="px-2 py-1 rounded bg-slate-700 border border-slate-600">🎬 Slide Show (F5)</span>
+          </div>
+
+          <!-- Thumbnail Strip + Main 16:9 Slide Canvas -->
+          <div class="p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch">
+            <div id="pptThumbsList" class="flex sm:flex-col gap-2 overflow-x-auto no-scrollbar"></div>
+            <div id="pptSlideCanvas" class="sm:col-span-3 w-full min-h-[185px] sm:min-h-[210px] rounded-xl p-5 sm:p-6 flex flex-col items-center justify-center text-center transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- 4 Multiple-Choice PowerPoint Tool Buttons -->
+        <div id="pptOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Instant Feedback & Step-by-Step Explanation Box -->
+      <div id="feedbackBanner" class="hidden p-4 sm:p-5 rounded-2xl border-2 text-sm sm:text-base font-semibold flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div id="feedbackTitle" class="font-bold text-base sm:text-lg"></div>
+          <p id="feedbackExplanation" class="text-xs sm:text-sm leading-relaxed"></p>
+        </div>
+        <button onclick="nextExercise()" class="btn-arcade shrink-0 px-5 py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm" data-i18n="nextExerciseBtn">
+          លំហាត់បន្ទាប់ ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GRAND VICTORY BANNER (SHOWN WHEN ALL 20 EXERCISES COMPLETED)
+    ========================================================== -->
+    <section id="grandVictoryBanner" class="hidden view-enter rounded-3xl bg-gradient-to-r from-[#2B579A] via-[#217346] to-[#D24726] text-white p-6 sm:p-8 text-center space-y-4 shadow-xl">
+      <div class="text-5xl sm:text-6xl">🏆🎓🎉</div>
+      <h2 class="text-2xl sm:text-3xl font-khmer-title" data-i18n="grandWinTitle">
+        អបអរសាទរ! អ្នកបានបញ្ចប់វគ្គសិក្សា Office ទាំង ២០ លំហាត់!
+      </h2>
+      <p id="grandWinDesc" class="text-sm sm:text-base text-blue-50 max-w-2xl mx-auto">
+        អ្នកបានស្ទាត់ជំនាញទាំង Microsoft Word (១-៧), Microsoft Excel (៨-១៤) និង Microsoft PowerPoint (១៥-២០) ហើយ!
+      </p>
+      <div class="pt-2">
+        <button onclick="openResetConfirm()" class="btn-arcade px-6 py-3 rounded-2xl bg-white text-slate-900 font-bold text-sm sm:text-base" data-i18n="playAgainAll">
+          លេងវគ្គសិក្សាទាំងមូលម្តងទៀត
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 px-4 text-xs sm:text-sm text-slate-600 font-semibold">
+    <span data-i18n="footerNote">
+      វគ្គសិក្សា Office ទាំង ៣ (Word, Excel & PowerPoint 20-Exercise Quest) • បង្កើតឡើងសម្រាប់សិស្សានុសិស្សកុំព្យូទ័រ
+    </span>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT ENGINE: 20 EXERCISES, SIMULATORS, AUDIO & I18N
+  ========================================================== -->
+  <script>
+    /* ---------------------------------------------------------
+       1. WEB AUDIO API SYNTHESIZED SOUND EFFECTS
+    ---------------------------------------------------------- */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.13, gainVal = 0.15, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(520, 'triangle', 0.08, 0.12),
+      success: () => {
+        playTone(523.25, 'triangle', 0.14, 0.16, 0);
+        playTone(659.25, 'triangle', 0.16, 0.16, 0.08);
+        playTone(783.99, 'triangle', 0.2, 0.16, 0.16);
+      },
+      wrong: () => {
+        playTone(215, 'sawtooth', 0.15, 0.12, 0);
+        playTone(165, 'sawtooth', 0.2, 0.12, 0.09);
+      },
+      grandWin: () => {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          playTone(f, 'triangle', 0.24, 0.17, i * 0.1);
+        });
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) sfx.click();
+    }
+
+    /* ---------------------------------------------------------
+       2. CONFETTI CELEBRATION ENGINE
+    ---------------------------------------------------------- */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+    let confettiRAF = null;
+
+    function launchConfetti(count = 75) {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      const colors = ['#2B579A', '#217346', '#D24726', '#f59e0b', '#ec4899', '#10b981'];
+      confettiPieces = Array.from({ length: count }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * 100,
+        w: 8 + Math.random() * 7,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+      if (confettiRAF) cancelAnimationFrame(confettiRAF);
+      function animate() {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let active = false;
+        confettiPieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y < confettiCanvas.height + 30) active = true;
+          cCtx.save();
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate((p.rot * Math.PI) / 180);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        });
+        if (active) confettiRAF = requestAnimationFrame(animate);
+        else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+      animate();
+    }
+
+    /* ---------------------------------------------------------
+       3. BILINGUAL UI LABELS (DEFAULT KHMER 'km', TOGGLE 'en')
+    ---------------------------------------------------------- */
+    let currentLang = 'km';
+
+    const i18n = {
+      km: {
+        appTitle: 'វគ្គសិក្សា Office ទាំង ៣',
+        appSubtitle: 'បេសកកម្ម ២០ លំហាត់៖ Word, Excel & PowerPoint',
+        resetBtn: 'ចាប់ផ្តើមម្តងទៀត',
+        resetConfirmMsg: '⚠️ តើអ្នកពិតជាចង់លុបពិន្ទុ និងចាប់ផ្តើមលំហាត់ទាំង ២០ ឡើងវិញមែនទេ?',
+        confirmYes: 'បាទ/ចាស លុបឡើងវិញ',
+        confirmNo: 'បោះបង់',
+        tabAll: 'ទាំងអស់ (20)',
+        tabWord: '📘 Word (1-7)',
+        tabExcel: '📗 Excel (8-14)',
+        tabPpt: '📙 PowerPoint (15-20)',
+        mapLabel: 'ផែនទីបេសកកម្មទាំង ២០ លំហាត់ (ចុចលើលេខដើម្បីផ្លាស់ទី)៖',
+        hintBtn: 'ព័ត៌មានជំនួយ (Hint)',
+        solvedTag: '✅ បំពេញរួចរាល់!',
+        runFormulaBtn: 'គណនា (Enter)',
+        excelChipsHint: 'ចុចលើបន្ទះរូបមន្តខាងក្រោមដើម្បីបញ្ចូលទៅក្នុងប្រអប់ fx ភ្លាមៗ (ឬវាយបញ្ចូលដោយផ្ទាល់)៖',
+        nextExerciseBtn: 'លំហាត់បន្ទាប់ ➔',
+        grandWinTitle: 'អបអរសាទរ! អ្នកបានបញ្ចប់វគ្គសិក្សា Office ទាំង ២០ លំហាត់!',
+        playAgainAll: 'លេងវគ្គសិក្សាទាំងមូលម្តងទៀត',
+        footerNote: 'វគ្គសិក្សា Office ទាំង ៣ (Word, Excel & PowerPoint 20-Exercise Quest) • បង្កើតឡើងសម្រាប់សិស្សានុសិស្សកុំព្យូទ័រ'
+      },
+      en: {
+        appTitle: 'Office 3-Course Quest',
+        appSubtitle: '20-Exercise Adventure: Word, Excel & PowerPoint',
+        resetBtn: 'Reset Progress',
+        resetConfirmMsg: '⚠️ Are you sure you want to reset all XP and progress across all 20 exercises?',
+        confirmYes: 'Yes, Reset All',
+        confirmNo: 'Cancel',
+        tabAll: 'All (20)',
+        tabWord: '📘 Word (1-7)',
+        tabExcel: '📗 Excel (8-14)',
+        tabPpt: '📙 PowerPoint (15-20)',
+        mapLabel: '20-Exercise Mission Map (Click any number to jump):',
+        hintBtn: 'Hint',
+        solvedTag: '✅ Completed!',
+        runFormulaBtn: 'Calculate (Enter)',
+        excelChipsHint: 'Click a formula chip below to load it into the fx bar (or type directly):',
+        nextExerciseBtn: 'Next Exercise ➔',
+        grandWinTitle: 'Congratulations! You Completed All 20 Office Quest Exercises!',
+        playAgainAll: 'Restart Full 20-Exercise Course',
+        footerNote: 'Office 3-Course Quest (Word, Excel & PowerPoint) • Built for Computer Students'
+      }
+    };
+
+    function applyTranslations() {
+      const dict = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById('langBadge').textContent = currentLang === 'km' ? 'ខ្មែរ / EN' : 'EN / ខ្មែរ';
+      updateTopHUD();
+      renderCurrentExercise();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'km' ? 'en' : 'km';
+      sfx.click();
+      applyTranslations();
+    }
+
+    /* ---------------------------------------------------------
+       4. COMPLETE 20-EXERCISE CURRICULUM DATA (WORD 1-7, EXCEL 8-14, PPT 15-20)
+    ---------------------------------------------------------- */
+    const EXERCISES = [
+      // ==================== COURSE 1: WORD (1 - 7) ====================
+      {
+        num: 1, course: 'word', ribbonId: 'rib-center',
+        titleKm: 'ចំណងជើងឯកសារ និងការតម្រឹមកណ្តាល (Ctrl+E)',
+        titleEn: 'Document Title & Center Alignment (Ctrl+E)',
+        mascot: '🐱💻', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'ឆ្មា «អាម៉ាប់» បានរុញចំណងជើងរបាយការណ៍ឱ្យទៅជាប់ជ្រុងខាងឆ្វេង! តើត្រូវចុចផ្លូវកាត់មួយណាដើម្បីតម្រឹមចំណងជើងឱ្យនៅចំកណ្តាលទំព័រ?',
+        storyEn: 'Mr. Whiskers pushed the report title to the left edge! Which shortcut centers the title on the page?',
+        brokenKm: '<div class="text-left text-slate-600 border-l-4 border-rose-400 pl-3">របាយការណ៍បច្ចេកវិទ្យាកុំព្យូទ័រ ២០២៦<br/><span class="text-xs text-rose-500">(ចំណងជើងជាប់នៅខាងឆ្វេង មិនស្អាតទេ!)</span></div>',
+        brokenEn: '<div class="text-left text-slate-600 border-l-4 border-rose-400 pl-3">Computer Technology Report 2026<br/><span class="text-xs text-rose-500">(Stuck on the left edge!)</span></div>',
+        fixedKm: '<div class="text-center text-[#2B579A] font-bold text-lg sm:text-xl">របាយការណ៍បច្ចេកវិទ្យាកុំព្យូទ័រ ២០២៦<br/><span class="text-xs text-emerald-600 font-semibold">✅ តម្រឹមចំកណ្តាលទំព័រយ៉ាងស្រស់ស្អាត!</span></div>',
+        fixedEn: '<div class="text-center text-[#2B579A] font-bold text-lg sm:text-xl">Computer Technology Report 2026<br/><span class="text-xs text-emerald-600 font-semibold">✅ Perfectly centered on the page!</span></div>',
+        optionsKm: ['Ctrl + E (តម្រឹមកណ្តាល / Center)', 'Ctrl + L (តម្រឹមឆ្វេង)', 'Ctrl + R (តម្រឹមស្តាំ)', 'Ctrl + J (តម្រឹមសងខាង)'],
+        optionsEn: ['Ctrl + E (Center Align)', 'Ctrl + L (Align Left)', 'Ctrl + R (Align Right)', 'Ctrl + J (Justify)'],
+        answer: 0,
+        hintKm: 'នៅក្នុង Word តម្រឹមកណ្តាលប្រើ Ctrl + E (ព្រោះ Ctrl + C ទុកសម្រាប់ Copy)។',
+        hintEn: 'In Word, Center Align uses Ctrl + E (because Ctrl + C is reserved for Copy).',
+        expKm: 'Ctrl + E តម្រឹមអត្ថបទឱ្យនៅចំកណ្តាលទំព័រ ដែលស័ក្តិសមបំផុតសម្រាប់ចំណងជើងឯកសារ។',
+        expEn: 'Ctrl + E centers text horizontally, making document titles stand out cleanly.'
+      },
+      {
+        num: 2, course: 'word', ribbonId: 'rib-bold',
+        titleKm: 'ការធ្វើឱ្យចំណងជើងរងដិតច្បាស់ (Ctrl+B)',
+        titleEn: 'Bold & Emphasize Key Headings (Ctrl+B)',
+        mascot: '🐱✏️', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'ចំណងជើងរងមើលទៅស្លេកស្លាំងដូចអត្ថបទធម្មតា! តើត្រូវចុចផ្លូវកាត់មួយណាដើម្បីធ្វើឱ្យអក្សរដិតច្បាស់ (Bold)?',
+        storyEn: 'The section heading looks too faint! Which keyboard shortcut makes selected text Bold?',
+        brokenKm: '<div class="text-slate-400">ជំពូកទី ១៖ សារៈសំខាន់នៃកុំព្យូទ័រក្នុងការសិក្សា<br/><span class="text-xs text-rose-500">(អក្សរស្តើង ពិបាកបែងចែកចំណងជើង)</span></div>',
+        brokenEn: '<div class="text-slate-400">Chapter 1: Importance of Computers in Education<br/><span class="text-xs text-rose-500">(Too faint to stand out!)</span></div>',
+        fixedKm: '<div class="text-slate-900 font-black text-base sm:text-lg">ជំពូកទី ១៖ សារៈសំខាន់នៃកុំព្យូទ័រក្នុងការសិក្សា<br/><span class="text-xs text-emerald-600 font-semibold">✅ អក្សរដិតច្បាស់លេចធ្លោ!</span></div>',
+        fixedEn: '<div class="text-slate-900 font-black text-base sm:text-lg">Chapter 1: Importance of Computers in Education<br/><span class="text-xs text-emerald-600 font-semibold">✅ Bold and easy to read!</span></div>',
+        optionsKm: ['Ctrl + B (អក្សរដិត / Bold)', 'Ctrl + I (អក្សរទ្រេត)', 'Ctrl + U (គូសបន្ទាត់ពីក្រោម)', 'Ctrl + P (បោះពុម្ព)'],
+        optionsEn: ['Ctrl + B (Bold)', 'Ctrl + I (Italic)', 'Ctrl + U (Underline)', 'Ctrl + P (Print)'],
+        answer: 0,
+        hintKm: 'អក្សរ B មកពីពាក្យថា Bold (អក្សរដិត) ដូច្នេះចុច Ctrl + B។',
+        hintEn: 'B stands for Bold—press Ctrl + B.',
+        expKm: 'Ctrl + B បើក ឬបិទទម្រង់អក្សរដិត (Bold) ដើម្បីសង្កត់ធ្ងន់លើចំណងជើង និងពាក្យគន្លឹះ។',
+        expEn: 'Ctrl + B toggles Bold formatting to highlight headings and key terms.'
+      },
+      {
+        num: 3, course: 'word', ribbonId: 'rib-undo',
+        titleKm: 'ការត្រឡប់ក្រោយពេលលុបច្រឡំ (Ctrl+Z)',
+        titleEn: 'Undo Accidental Deletion (Ctrl+Z)',
+        mascot: '🙀💥', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'អូយ! ឆ្មា «អាម៉ាប់» ទើបតែចុច Delete លុបកថាខណ្ឌតែងសេចក្តីទាំងមូលបាត់ហើយ! តើត្រូវចុចផ្លូវកាត់មួយណាដើម្បីយកវាមកវិញ (Undo)?',
+        storyEn: 'Oh no! Mr. Whiskers hit Delete and wiped out the whole essay paragraph! Which shortcut undoes it?',
+        brokenKm: '<div class="text-rose-600 italic text-center py-3 font-semibold">[ ទំព័រទទេស្អាត... អត្ថបទ ៤០០ ពាក្យបានបាត់អស់ហើយ! 😿 ]</div>',
+        brokenEn: '<div class="text-rose-600 italic text-center py-3 font-semibold">[ Blank page... 400 words vanished! 😿 ]</div>',
+        fixedKm: '<div class="text-slate-800"><strong>តែងសេចក្តី៖ អនាគតឌីជីថល</strong><br/>អត្ថបទទាំង ៤០០ ពាក្យបានត្រឡប់មកវិញយ៉ាងពេញលេញ! 🎉</div>',
+        fixedEn: '<div class="text-slate-800"><strong>Essay: Our Digital Future</strong><br/>All 400 words have been safely restored! 🎉</div>',
+        optionsKm: ['Ctrl + Z (ត្រឡប់ក្រោយ / Undo)', 'Ctrl + X (កាត់អត្ថបទ)', 'Ctrl + N (បើកឯកសារថ្មី)', 'Ctrl + W (បិទឯកសារ)'],
+        optionsEn: ['Ctrl + Z (Undo)', 'Ctrl + X (Cut)', 'Ctrl + N (New Document)', 'Ctrl + W (Close)'],
+        answer: 0,
+        hintKm: 'ចុច Ctrl + Z ដើម្បីត្រឡប់សកម្មភាពចុងក្រោយវិញភ្លាមៗ។',
+        hintEn: 'Press Ctrl + Z to reverse your most recent action.',
+        expKm: 'Ctrl + Z គឺជាផ្លូវកាត់សង្គ្រោះបន្ទាន់សម្រាប់ Undo រាល់ការលុប ឬកែប្រែច្រឡំ។',
+        expEn: 'Ctrl + Z is the universal Undo shortcut that restores accidentally deleted text.'
+      },
+      {
+        num: 4, course: 'word', ribbonId: 'rib-select',
+        titleKm: 'ជ្រើសរើសអត្ថបទទាំងអស់ និងប្តូរទំហំពុម្ពអក្សរ (Ctrl+A)',
+        titleEn: 'Select All & Format Font Size (Ctrl+A)',
+        mascot: '🐱📏', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'អត្ថបទ ១០ ទំព័រមានទំហំពុម្ពអក្សរតូចធំមិនស្មើគ្នា! តើត្រូវចុចផ្លូវកាត់មួយណាដើម្បីជ្រើសរើសអត្ថបទទាំងអស់ក្នុងពេលតែមួយ?',
+        storyEn: 'The 10-page document has mismatched font sizes everywhere! Which shortcut selects ALL text at once?',
+        brokenKm: '<div class="text-slate-600"><span class="text-xs">អក្សរតូចពេក...</span> <span class="text-xl">អក្សរធំពេក...</span> <span class="text-xs">រញ៉េរញ៉ៃពេញទំព័រ!</span></div>',
+        brokenEn: '<div class="text-slate-600"><span class="text-xs">Tiny text...</span> <span class="text-xl">GIANT TEXT...</span> <span class="text-xs">all mixed up!</span></div>',
+        fixedKm: '<div class="bg-blue-100 text-[#2B579A] p-3 rounded-lg font-bold">✅ បានជ្រើសរើសអត្ថបទទាំងអស់ (Select All) និងកំណត់ទំហំ 12pt ស្មើគ្នា!</div>',
+        fixedEn: '<div class="bg-blue-100 text-[#2B579A] p-3 rounded-lg font-bold">✅ All 10 pages selected (Select All) and formatted to 12pt!</div>',
+        optionsKm: ['Ctrl + A (ជ្រើសរើសទាំងអស់ / Select All)', 'Ctrl + K (ដាក់តំណភ្ជាប់)', 'Ctrl + G (ទៅកាន់ទំព័រ)', 'Ctrl + Q (លុបទម្រង់)'],
+        optionsEn: ['Ctrl + A (Select All)', 'Ctrl + K (Hyperlink)', 'Ctrl + G (Go To)', 'Ctrl + Q (Clear Format)'],
+        answer: 0,
+        hintKm: 'អក្សរ A មកពីពាក្យថា All (ទាំងអស់) ដូច្នេះចុច Ctrl + A។',
+        hintEn: 'A stands for All—press Ctrl + A.',
+        expKm: 'Ctrl + A ជ្រើសរើសអត្ថបទទាំងអស់ក្នុងឯកសារ ជួយឱ្យអ្នកប្តូរពុម្ពអក្សរ ឬទំហំអក្សរបានរហ័ស។',
+        expEn: 'Ctrl + A highlights every word in the document so you can format everything at once.'
+      },
+      {
+        num: 5, course: 'word', ribbonId: 'rib-copy',
+        titleKm: 'ចម្លង និងបិទភ្ជាប់អត្ថបទដដែលៗ (Ctrl+C & Ctrl+V)',
+        titleEn: 'Copy & Paste Reusable Text (Ctrl+C & Ctrl+V)',
+        mascot: '🐱📋', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'សិស្សត្រូវការសរសេរពាក្យស្វាគមន៍ដដែលចំនួន ៥ ដងដោយមិនបាច់វាយឡើងវិញ! តើត្រូវប្រើផ្លូវកាត់គូមួយណា?',
+        storyEn: 'You need to duplicate the same welcome banner 5 times without retyping! Which shortcut pair copies and pastes?',
+        brokenKm: '<div class="text-slate-600">១. សូមស្វាគមន៍មកកាន់ថ្នាក់កុំព្យូទ័រ!<br/><span class="text-xs text-rose-500">(នៅខ្វះ ៤ ជួរទៀត... ខ្ជិលវាយដដែលៗណាស់!)</span></div>',
+        brokenEn: '<div class="text-slate-600">1. Welcome to Computer Class!<br/><span class="text-xs text-rose-500">(Need 4 more copies without retyping!)</span></div>',
+        fixedKm: '<div class="text-emerald-800 font-bold text-sm">១. សូមស្វាគមន៍មកកាន់ថ្នាក់កុំព្យូទ័រ!<br/>២. សូមស្វាគមន៍មកកាន់ថ្នាក់កុំព្យូទ័រ! (Copied & Pasted! 📋)</div>',
+        fixedEn: '<div class="text-emerald-800 font-bold text-sm">1. Welcome to Computer Class!<br/>2. Welcome to Computer Class! (Copied & Pasted! 📋)</div>',
+        optionsKm: ['Ctrl + C (ចម្លង) និង Ctrl + V (បិទភ្ជាប់)', 'Ctrl + X (កាត់) និង Ctrl + Z (ត្រឡប់)', 'Ctrl + S (រក្សាទុក) និង Ctrl + P (បោះពុម្ព)', 'Ctrl + B (ដិត) និង Ctrl + U (គូសបន្ទាត់)'],
+        optionsEn: ['Ctrl + C (Copy) & Ctrl + V (Paste)', 'Ctrl + X (Cut) & Ctrl + Z (Undo)', 'Ctrl + S (Save) & Ctrl + P (Print)', 'Ctrl + B (Bold) & Ctrl + U (Underline)'],
+        answer: 0,
+        hintKm: 'Ctrl + C ប្រើសម្រាប់ Copy (ចម្លង) ហើយ Ctrl + V ប្រើសម្រាប់ Paste (បិទភ្ជាប់)។',
+        hintEn: 'Use Ctrl + C to Copy and Ctrl + V to Paste.',
+        expKm: 'Ctrl + C រក្សាទុកអត្ថបទដើម ហើយ Ctrl + V បិទភ្ជាប់វានៅទីតាំងថ្មីបានច្រើនដងតាមត្រូវការ។',
+        expEn: 'Ctrl + C duplicates selected text to the clipboard, and Ctrl + V pastes it wherever needed.'
+      },
+      {
+        num: 6, course: 'word', ribbonId: 'rib-find',
+        titleKm: 'ស្វែងរក និងជំនួសពាក្យខុសអក្ខរាវិរុទ្ធ (Ctrl+H / Ctrl+F)',
+        titleEn: 'Find & Replace Misspelled Words (Ctrl+H / Ctrl+F)',
+        mascot: '🐱🔍', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'ឆ្មា «អាម៉ាប់» បានសរសេរពាក្យ «កុំព្យូទ័រ» ខុសជា «កុំព្យូទ័រម៉ីវ» នៅ ២៥ កន្លែង! តើប្រើផ្លូវកាត់មួយណាដើម្បីស្វែងរក និងជំនួសទាំងអស់?',
+        storyEn: 'Mr. Whiskers misspelled "Computer" as "Compu-MEOW" in 25 places! Which shortcut opens Find & Replace?',
+        brokenKm: '<div class="text-slate-600">មេរៀនទី ១៖ <span class="bg-rose-200 text-rose-800 px-1 rounded">កុំព្យូទ័រម៉ីវ</span> មានប្រយោជន៍ណាស់... (ខុស ២៥ កន្លែង!)</div>',
+        brokenEn: '<div class="text-slate-600">Lesson 1: <span class="bg-rose-200 text-rose-800 px-1 rounded">Compu-MEOW</span> is very useful... (25 typos!)</div>',
+        fixedKm: '<div class="text-emerald-800 font-bold">🔍 មេរៀនទី ១៖ <mark class="bg-emerald-200 px-1 rounded">កុំព្យូទ័រ</mark> មានប្រយោជន៍ណាស់... (ជំនួសត្រូវទាំង ២៥ កន្លែង!)</div>',
+        fixedEn: '<div class="text-emerald-800 font-bold">🔍 Lesson 1: <mark class="bg-emerald-200 px-1 rounded">Computer</mark> is very useful... (All 25 fixed!)</div>',
+        optionsKm: ['Ctrl + H (Find & Replace / ស្វែងរក និងជំនួស)', 'Ctrl + Y (Redo / ធ្វើឡើងវិញ)', 'Ctrl + D (Font Dialog)', 'Ctrl + W (Close Window)'],
+        optionsEn: ['Ctrl + H (Find & Replace)', 'Ctrl + Y (Redo)', 'Ctrl + D (Font Dialog)', 'Ctrl + W (Close Window)'],
+        answer: 0,
+        hintKm: 'Ctrl + F បើកប្រអប់ Find ហើយ Ctrl + H បើកប្រអប់ Find and Replace ដោយផ្ទាល់។',
+        hintEn: 'Ctrl + F opens Find, and Ctrl + H opens Find & Replace directly.',
+        expKm: 'Ctrl + H អនុញ្ញាតឱ្យអ្នកជំនួសពាក្យខុសរាប់សិបកន្លែងក្នុងឯកសារដោយចុច "Replace All" តែម្តង!',
+        expEn: 'Ctrl + H lets you replace every occurrence of a misspelled word in one click!'
+      },
+      {
+        num: 7, course: 'word', ribbonId: 'rib-save',
+        titleKm: 'រក្សាទុកឯកសារចុងក្រោយដោយសុវត្ថិភាព (Ctrl+S)',
+        titleEn: 'Save Final Document (Ctrl+S)',
+        mascot: '🐱💾', mascotNameKm: 'ឆ្មាក្បាលខូច «អាម៉ាប់»', mascotNameEn: 'Mischievous Cat "Mr. Whiskers"',
+        storyKm: 'ជិតដល់ម៉ោងចេញពីរៀនហើយ! តើត្រូវចុចផ្លូវកាត់មួយណាដើម្បីរក្សាទុកឯកសារ Word ចុងក្រោយរបស់អ្នក (Save)?',
+        storyEn: 'Class is almost over! Which shortcut saves your finished Word document safely?',
+        brokenKm: '<div class="text-amber-600 font-bold">⚡ ឯកសារកំពុងរង់ចាំការរក្សាទុក (Unsaved Document*)...</div>',
+        brokenEn: '<div class="text-amber-600 font-bold">⚡ Unsaved Document* — Save before closing!</div>',
+        fixedKm: '<div class="text-emerald-700 font-bold text-base">💾 បានរក្សាទុកឯកសារជោគជ័យ! អបអរសាទរអ្នកបញ្ចប់វគ្គ Word ទាំង ៧ លំហាត់!</div>',
+        fixedEn: '<div class="text-emerald-700 font-bold text-base">💾 Saved Successfully! All 7 Word exercises completed!</div>',
+        optionsKm: ['Ctrl + S (រក្សាទុក / Save)', 'Ctrl + O (បើកឯកសារ)', 'Ctrl + X (កាត់អត្ថបទ)', 'Ctrl + I (អក្សរទ្រេត)'],
+        optionsEn: ['Ctrl + S (Save)', 'Ctrl + O (Open)', 'Ctrl + X (Cut)', 'Ctrl + I (Italic)'],
+        answer: 0,
+        hintKm: 'អក្សរ S មកពីពាក្យថា Save (រក្សាទុក) ដូច្នេះចុច Ctrl + S។',
+        hintEn: 'S stands for Save—press Ctrl + S.',
+        expKm: 'Ctrl + S រក្សាទុករាល់ការកែប្រែរបស់អ្នកភ្លាមៗ ការពារការបាត់បង់ទិន្នន័យពេលបិទកម្មវិធី។',
+        expEn: 'Ctrl + S saves all recent changes immediately so your hard work is never lost.'
+      },
+
+      // ==================== COURSE 2: EXCEL (8 - 14) ====================
+      {
+        num: 8, course: 'excel',
+        titleKm: 'ការគណនាតម្លៃសរុបដោយប្រើសញ្ញាគុណ (=B2*C2)',
+        titleEn: 'Total Price Multiplication (=B2*C2)',
+        mascot: '👨‍🍳🍔', mascotNameKm: 'មេចុងភៅហាងនំ Excel', mascotNameEn: 'Snack Shop Chef Excel',
+        storyKm: 'បិសាចឃ្លានទិញនំប៉ាវ ៤ ដើម ក្នុងតម្លៃ ៥០០ រៀល! ចូរសរសេររូបមន្តគុណនៅក្រឡា D2 ដើម្បីរកតម្លៃសរុប (=B2*C2)។',
+        storyEn: 'A hungry monster ordered 4 Buns at 500 each! Enter the multiplication formula in D2 (=B2*C2).',
+        targetCell: 'D2', liveResult: '2000',
+        headersKm: ['មុខទំនិញ', 'ចំនួន (B)', 'តម្លៃរាយ (C)', 'តម្លៃសរុប (D)', 'ចំណាំ'],
+        headersEn: ['Item', 'Qty (B)', 'Unit Price (C)', 'Total (D)', 'Note'],
+        rowsKm: [
+          ['នំប៉ាវ', '4', '500', '?', 'គុណ B2*C2'],
+          ['ទឹកក្រូច', '2', '1000', '2000', 'រួចរាល់'],
+          ['នំខេក', '3', '1500', '4500', 'រួចរាល់'],
+          ['ភីហ្សា', '1', '5000', '5000', 'រួចរាល់'],
+          ['ការ៉េម', '5', '800', '4000', 'រួចរាល់']
+        ],
+        rowsEn: [
+          ['Steamed Bun', '4', '500', '?', 'Multiply B2*C2'],
+          ['Orange Juice', '2', '1000', '2000', 'Done'],
+          ['Cake Slice', '3', '1500', '4500', 'Done'],
+          ['Mini Pizza', '1', '5000', '5000', 'Done'],
+          ['Ice Cream', '5', '800', '4000', 'Done']
+        ],
+        hasRow7: false,
+        accepted: ['=B2*C2', '=C2*B2', '=PRODUCT(B2,C2)'],
+        chips: ['=B2*C2', '=B2+C2', '=SUM(B2:C2)', '=B2/C2'],
+        hintKm: 'នៅក្នុង Excel សញ្ញាគុណគឺសញ្ញាផ្កាយ (*) ដូច្នេះសរសេរ =B2*C2។',
+        hintEn: 'In Excel, multiplication uses the asterisk (*) symbol: =B2*C2.',
+        expKm: 'ត្រឹមត្រូវ! =B2*C2 គុណចំនួន (4) ជាមួយតម្លៃរាយ (500) ស្មើនឹង 2000!',
+        expEn: 'Correct! =B2*C2 multiplies Qty (4) by Unit Price (500) to get 2000!'
+      },
+      {
+        num: 9, course: 'excel',
+        titleKm: 'ការបូកសរុបពិន្ទុទាំងអស់ (=SUM(D2:D6))',
+        titleEn: 'Total Score Calculation (=SUM(D2:D6))',
+        mascot: '👨‍🍳📊', mascotNameKm: 'មេចុងភៅពិន្ទុ Excel', mascotNameEn: 'Score Chef Excel',
+        storyKm: 'សូមបូកសរុបពិន្ទុប្រឡងរបស់សិស្សទាំង ៥ នាក់នៅក្នុងជួរ D2:D6 ដាក់ចូលក្នុងក្រឡា D7 ដោយប្រើរូបមន្ត =SUM(D2:D6)។',
+        storyEn: 'Calculate the total exam score for all 5 students across D2:D6 inside cell D7 using =SUM(D2:D6).',
+        targetCell: 'D7', liveResult: '380',
+        headersKm: ['ឈ្មោះសិស្ស', 'ថ្នាក់ទី', 'មុខវិជ្ជា', 'ពិន្ទុ (D)', 'ស្ថានភាព'],
+        headersEn: ['Student', 'Grade', 'Subject', 'Score (D)', 'Status'],
+        rowsKm: [
+          ['ដារ៉ា', '7', 'កុំព្យូទ័រ', '85', 'ប្រឡងរួច'],
+          ['សុខា', '7', 'កុំព្យូទ័រ', '90', 'ប្រឡងរួច'],
+          ['ពិសី', '7', 'កុំព្យូទ័រ', '45', 'ប្រឡងរួច'],
+          ['បុប្ផា', '7', 'កុំព្យូទ័រ', '80', 'ប្រឡងរួច'],
+          ['វណ្ណា', '7', 'កុំព្យូទ័រ', '80', 'ប្រឡងរួច']
+        ],
+        rowsEn: [
+          ['Dara', '7', 'ICT', '85', 'Tested'],
+          ['Sokha', '7', 'ICT', '90', 'Tested'],
+          ['Pisey', '7', 'ICT', '45', 'Tested'],
+          ['Bopha', '7', 'ICT', '80', 'Tested'],
+          ['Vanna', '7', 'ICT', '80', 'Tested']
+        ],
+        hasRow7: true, row7LabelKm: 'ពិន្ទុសរុប', row7LabelEn: 'Total Score',
+        accepted: ['=SUM(D2:D6)'],
+        chips: ['=SUM(D2:D6)', '=AVERAGE(D2:D6)', '=COUNT(D2:D6)', '=MAX(D2:D6)'],
+        hintKm: 'ប្រើរូបមន្ត =SUM(D2:D6) ដើម្បីបូកសរុបលេខពី D2 ដល់ D6។',
+        hintEn: 'Use =SUM(D2:D6) to add all numbers from D2 through D6.',
+        expKm: 'ល្អណាស់! =SUM(D2:D6) បូកសរុបពិន្ទុទាំង ៥ នាក់បាន 380 ពិន្ទុ!',
+        expEn: 'Awesome! =SUM(D2:D6) adds all 5 student scores to get 380!'
+      },
+      {
+        num: 10, course: 'excel',
+        titleKm: 'ការគណនាពិន្ទុមធ្យមភាគ (=AVERAGE(D2:D6))',
+        titleEn: 'Average Score Calculation (=AVERAGE(D2:D6))',
+        mascot: '👨‍🍳⚖️', mascotNameKm: 'មេចុងភៅពិន្ទុ Excel', mascotNameEn: 'Score Chef Excel',
+        storyKm: 'លោកគ្រូចង់ដឹង «ពិន្ទុមធ្យមភាគ» របស់សិស្សទាំង ៥ នាក់ក្នុងជួរ D2:D6 នៅក្រឡា D7! ចូរប្រើរូបមន្ត =AVERAGE(D2:D6)។',
+        storyEn: 'The teacher wants the AVERAGE score across D2:D6 inside cell D7! Use =AVERAGE(D2:D6).',
+        targetCell: 'D7', liveResult: '76',
+        headersKm: ['ឈ្មោះសិស្ស', 'ថ្នាក់ទី', 'មុខវិជ្ជា', 'ពិន្ទុ (D)', 'ស្ថានភាព'],
+        headersEn: ['Student', 'Grade', 'Subject', 'Score (D)', 'Status'],
+        rowsKm: [
+          ['ដារ៉ា', '7', 'កុំព្យូទ័រ', '85', 'ប្រឡងរួច'],
+          ['សុខា', '7', 'កុំព្យូទ័រ', '90', 'ប្រឡងរួច'],
+          ['ពិសី', '7', 'កុំព្យូទ័រ', '45', 'ប្រឡងរួច'],
+          ['បុប្ផា', '7', 'កុំព្យូទ័រ', '80', 'ប្រឡងរួច'],
+          ['វណ្ណា', '7', 'កុំព្យូទ័រ', '80', 'ប្រឡងរួច']
+        ],
+        rowsEn: [
+          ['Dara', '7', 'ICT', '85', 'Tested'],
+          ['Sokha', '7', 'ICT', '90', 'Tested'],
+          ['Pisey', '7', 'ICT', '45', 'Tested'],
+          ['Bopha', '7', 'ICT', '80', 'Tested'],
+          ['Vanna', '7', 'ICT', '80', 'Tested']
+        ],
+        hasRow7: true, row7LabelKm: 'មធ្យមភាគ', row7LabelEn: 'Average',
+        accepted: ['=AVERAGE(D2:D6)'],
+        chips: ['=AVERAGE(D2:D6)', '=SUM(D2:D6)', '=COUNT(D2:D6)', '=MIN(D2:D6)'],
+        hintKm: 'ប្រើរូបមន្ត =AVERAGE(D2:D6) ដើម្បីចែកពិន្ទុសរុប 380 នឹងសិស្ស 5 នាក់ (= 76)។',
+        hintEn: 'Use =AVERAGE(D2:D6) to divide the total 380 by 5 students (= 76).',
+        expKm: 'ត្រឹមត្រូវ! មធ្យមភាគនៃពិន្ទុទាំង ៥ គឺ 76 ពិន្ទុ!',
+        expEn: 'Correct! The class average across D2:D6 is 76!'
+      },
+      {
+        num: 11, course: 'excel',
+        titleKm: 'រាប់ចំនួនពិន្ទុជាលេខ (=COUNT(D2:D6))',
+        titleEn: 'Count Numeric Exam Scores (=COUNT(D2:D6))',
+        mascot: '👨‍🍳🔢', mascotNameKm: 'មេចុងភៅពិន្ទុ Excel', mascotNameEn: 'Score Chef Excel',
+        storyKm: 'សិស្សឈ្មោះ «ចន្ធី» ឈឺមិនបានប្រឡងទេ (ក្រឡា D5 ទទេ)! ចូររាប់តែក្រឡាដែល «មានពិន្ទុជាលេខ» ក្នុង D2:D6 នៅក្រឡា D7 ដោយប្រើ =COUNT(D2:D6)។',
+        storyEn: 'Chanthy was sick and missed the exam (D5 is blank)! Count ONLY numeric scores in D2:D6 inside D7 using =COUNT(D2:D6).',
+        targetCell: 'D7', liveResult: '4',
+        headersKm: ['ឈ្មោះសិស្ស', 'ថ្នាក់ទី', 'មុខវិជ្ជា', 'ពិន្ទុ (D)', 'វត្តមាន'],
+        headersEn: ['Student', 'Grade', 'Subject', 'Score (D)', 'Attendance'],
+        rowsKm: [
+          ['ដារ៉ា', '7', 'កុំព្យូទ័រ', '85', 'មក'],
+          ['សុខា', '7', 'កុំព្យូទ័រ', '90', 'មក'],
+          ['ពិសី', '7', 'កុំព្យូទ័រ', '45', 'មក'],
+          ['ចន្ធី', '7', 'កុំព្យូទ័រ', '', 'ឈប់'],
+          ['វណ្ណា', '7', 'កុំព្យូទ័រ', '80', 'មក']
+        ],
+        rowsEn: [
+          ['Dara', '7', 'ICT', '85', 'Present'],
+          ['Sokha', '7', 'ICT', '90', 'Present'],
+          ['Pisey', '7', 'ICT', '45', 'Present'],
+          ['Chanthy', '7', 'ICT', '', 'Absent'],
+          ['Vanna', '7', 'ICT', '80', 'Present']
+        ],
+        hasRow7: true, row7LabelKm: 'អ្នកមានពិន្ទុ', row7LabelEn: 'Numeric Scores',
+        accepted: ['=COUNT(D2:D6)'],
+        chips: ['=COUNT(D2:D6)', '=COUNTA(D2:D6)', '=SUM(D2:D6)', '=COUNTBLANK(D2:D6)'],
+        hintKm: 'COUNT រាប់តែក្រឡាដែលមានលេខប៉ុណ្ណោះ (មិនរាប់ក្រឡាទទេ)៖ =COUNT(D2:D6)។',
+        hintEn: 'COUNT counts numeric cells only (ignoring blank cells): =COUNT(D2:D6).',
+        expKm: 'ពូកែណាស់! =COUNT(D2:D6) រាប់បាន 4 នាក់ដែលមានពិន្ទុជាលេខ!',
+        expEn: 'Spot on! =COUNT(D2:D6) counts the 4 students with numeric scores!'
+      },
+      {
+        num: 12, course: 'excel',
+        titleKm: 'រាប់ចំនួនសិស្សចុះឈ្មោះទាំងអស់ (=COUNTA(A2:A6))',
+        titleEn: 'Count All Registered Students (=COUNTA(A2:A6))',
+        mascot: '👨‍🍳📋', mascotNameKm: 'មេចុងភៅពិន្ទុ Excel', mascotNameEn: 'Score Chef Excel',
+        storyKm: 'ឥឡូវសូមរាប់ចំនួន «ឈ្មោះសិស្ស» ទាំងអស់ដែលបានចុះឈ្មោះក្នុងជួរ A2:A6 នៅក្រឡា A7 ដោយប្រើរូបមន្ត =COUNTA(A2:A6)។',
+        storyEn: 'Now count all registered student names (text cells) in A2:A6 inside cell A7 using =COUNTA(A2:A6).',
+        targetCell: 'A7', liveResult: '5',
+        headersKm: ['ឈ្មោះសិស្ស (A)', 'ថ្នាក់ទី', 'មុខវិជ្ជា', 'ពិន្ទុ (D)', 'វត្តមាន'],
+        headersEn: ['Student (A)', 'Grade', 'Subject', 'Score (D)', 'Attendance'],
+        rowsKm: [
+          ['ដារ៉ា', '7', 'កុំព្យូទ័រ', '85', 'មក'],
+          ['សុខា', '7', 'កុំព្យូទ័រ', '90', 'មក'],
+          ['ពិសី', '7', 'កុំព្យូទ័រ', '45', 'មក'],
+          ['ចន្ធី', '7', 'កុំព្យូទ័រ', '', 'ឈប់'],
+          ['វណ្ណា', '7', 'កុំព្យូទ័រ', '80', 'មក']
+        ],
+        rowsEn: [
+          ['Dara', '7', 'ICT', '85', 'Present'],
+          ['Sokha', '7', 'ICT', '90', 'Present'],
+          ['Pisey', '7', 'ICT', '45', 'Present'],
+          ['Chanthy', '7', 'ICT', '', 'Absent'],
+          ['Vanna', '7', 'ICT', '80', 'Present']
+        ],
+        hasRow7: true, row7LabelKm: '', row7LabelEn: '',
+        accepted: ['=COUNTA(A2:A6)'],
+        chips: ['=COUNTA(A2:A6)', '=COUNT(A2:A6)', '=SUM(A2:A6)', '=AVERAGE(A2:A6)'],
+        hintKm: 'COUNTA រាប់គ្រប់ក្រឡាដែលមិនទទេ រួមទាំងអក្សរផងដែរ៖ =COUNTA(A2:A6)។',
+        hintEn: 'COUNTA counts every non-empty cell including text: =COUNTA(A2:A6).',
+        expKm: 'ត្រឹមត្រូវ! =COUNTA(A2:A6) រាប់ឈ្មោះសិស្សបានទាំង 5 នាក់!',
+        expEn: 'Correct! =COUNTA(A2:A6) counts all 5 registered students!'
+      },
+      {
+        num: 13, course: 'excel',
+        titleKm: 'រាប់ចំនួនសិស្សប្រឡងជាប់តាមលក្ខខណ្ឌ (=COUNTIF(D2:D6,">=50"))',
+        titleEn: 'Conditional Count for Passing Students (=COUNTIF(D2:D6,">=50"))',
+        mascot: '👨‍🍳🎯', mascotNameKm: 'មេចុងភៅពិន្ទុ Excel', mascotNameEn: 'Score Chef Excel',
+        storyKm: 'សិស្សត្រូវមានពិន្ទុចាប់ពី 50 ឡើងទៅទើបជាប់! ចូររាប់ចំនួនសិស្សជាប់ក្នុងជួរ D2:D6 នៅក្រឡា D7 ដោយប្រើ =COUNTIF(D2:D6,">=50")។',
+        storyEn: 'Students need 50 or higher to pass! Count passing students in D2:D6 inside cell D7 using =COUNTIF(D2:D6,">=50").',
+        targetCell: 'D7', liveResult: '4',
+        headersKm: ['ឈ្មោះសិស្ស', 'ថ្នាក់ទី', 'មុខវិជ្ជា', 'ពិន្ទុ (D)', 'គោលជាប់'],
+        headersEn: ['Student', 'Grade', 'Subject', 'Score (D)', 'Pass Mark'],
+        rowsKm: [
+          ['ដារ៉ា', '7', 'កុំព្យូទ័រ', '85', '>=50'],
+          ['សុខា', '7', 'កុំព្យូទ័រ', '90', '>=50'],
+          ['ពិសី', '7', 'កុំព្យូទ័រ', '45', '>=50'],
+          ['បុប្ផា', '7', 'កុំព្យូទ័រ', '80', '>=50'],
+          ['វណ្ណា', '7', 'កុំព្យូទ័រ', '75', '>=50']
+        ],
+        rowsEn: [
+          ['Dara', '7', 'ICT', '85', '>=50'],
+          ['Sokha', '7', 'ICT', '90', '>=50'],
+          ['Pisey', '7', 'ICT', '45', '>=50'],
+          ['Bopha', '7', 'ICT', '80', '>=50'],
+          ['Vanna', '7', 'ICT', '75', '>=50']
+        ],
+        hasRow7: true, row7LabelKm: 'សិស្សជាប់ (>=50)', row7LabelEn: 'Passed (>=50)',
+        accepted: ['=COUNTIF(D2:D6,">=50")'],
+        chips: ['=COUNTIF(D2:D6,">=50")', '=COUNT(D2:D6)', '=SUMIF(D2:D6,">=50")', '=COUNTA(D2:D6)'],
+        hintKm: 'ដាក់លក្ខខណ្ឌ ">=50" នៅក្នុងសញ្ញាធ្មេញកណ្តុរ៖ =COUNTIF(D2:D6,">=50")។',
+        hintEn: 'Wrap ">=50" in double quotes: =COUNTIF(D2:D6,">=50").',
+        expKm: 'អស្ចារ្យ! មានសិស្ស 4 នាក់ (85, 90, 80, 75) ដែលទទួលបានពិន្ទុ >= 50!',
+        expEn: 'Awesome! 4 students scored 50 or higher!'
+      },
+      {
+        num: 14, course: 'excel',
+        titleKm: 'រូបមន្តលក្ខខណ្ឌ ជាប់ ឬ ធ្លាក់ (=IF(D2>=50,"ជាប់","ធ្លាក់"))',
+        titleEn: 'Pass / Fail Status Evaluation (=IF(D2>=50,"ជាប់","ធ្លាក់"))',
+        mascot: '👨‍🍳🏆', mascotNameKm: 'មេចុងភៅពិន្ទុ Excel', mascotNameEn: 'Score Chef Excel',
+        storyKm: 'លំហាត់ចុងក្រោយ Excel! ពិនិត្យពិន្ទុ «ដារ៉ា» នៅក្រឡា D2 (85)៖ បើ D2>=50 ឱ្យបង្ហាញ «ជាប់» បើតិចជាងឱ្យបង្ហាញ «ធ្លាក់» នៅក្រឡា E2!',
+        storyEn: 'Final Excel Boss! Evaluate Dara’s score in D2 (85): if D2>=50 show "ជាប់", else "ធ្លាក់" in cell E2!',
+        targetCell: 'E2', liveResult: 'ជាប់',
+        headersKm: ['ឈ្មោះសិស្ស', 'ថ្នាក់ទី', 'មុខវិជ្ជា', 'ពិន្ទុ (D)', 'លទ្ធផល (E)'],
+        headersEn: ['Student', 'Grade', 'Subject', 'Score (D)', 'Result (E)'],
+        rowsKm: [
+          ['ដារ៉ា', '7', 'កុំព្យូទ័រ', '85', '?'],
+          ['សុខា', '7', 'កុំព្យូទ័រ', '90', 'ជាប់'],
+          ['ពិសី', '7', 'កុំព្យូទ័រ', '45', 'ធ្លាក់'],
+          ['បុប្ផា', '7', 'កុំព្យូទ័រ', '80', 'ជាប់'],
+          ['វណ្ណា', '7', 'កុំព្យូទ័រ', '75', 'ជាប់']
+        ],
+        rowsEn: [
+          ['Dara', '7', 'ICT', '85', '?'],
+          ['Sokha', '7', 'ICT', '90', 'ជាប់'],
+          ['Pisey', '7', 'ICT', '45', 'ធ្លាក់'],
+          ['Bopha', '7', 'ICT', '80', 'ជាប់'],
+          ['Vanna', '7', 'ICT', '75', 'ជាប់']
+        ],
+        hasRow7: false,
+        accepted: ['=IF(D2>=50,"ជាប់","ធ្លាក់")'],
+        chips: ['=IF(D2>=50,"ជាប់","ធ្លាក់")', '=IF(D2<50,"ជាប់","ធ្លាក់")', '=COUNTIF(D2:D6,">=50")', '=SUM(D2:D6)'],
+        hintKm: 'រូបមន្ត IF មាន ៣ ផ្នែក៖ =IF(លក្ខខណ្ឌ, "តម្លៃបើពិត", "តម្លៃបើមិនពិត")។',
+        hintEn: 'IF has 3 parts: =IF(condition, "value_if_true", "value_if_false").',
+        expKm: 'អបអរសាទរ! 85 >= 50 ជាការពិត ដូច្នេះក្រឡា E2 បង្ហាញ «ជាប់» ហើយអ្នកបញ្ចប់វគ្គ Excel ទាំង ៧ លំហាត់!',
+        expEn: 'Congratulations! 85 >= 50 is TRUE, so E2 displays "ជាប់"—completing all 7 Excel exercises!'
+      },
+
+      // ==================== COURSE 3: POWERPOINT (15 - 20) ====================
+      {
+        num: 15, course: 'ppt', ribbonId: 'prib-design',
+        titleKm: 'ការប្រើប្រាស់ផ្ទាំងរចនាស្លាយ (Design Tab)',
+        titleEn: 'Apply Clean Slide Theme (Design Tab)',
+        mascot: '🤖🎨', mascotNameKm: 'មនុស្សយន្តងងុយគេង', mascotNameEn: 'Sleepy Presentation Robot',
+        storyKm: 'មនុស្សយន្តងងុយគេងបានដាក់អក្សរ «ពណ៌លឿងខ្ចីលើផ្ទៃពណ៌ស» មើលមិនឃើញសោះ! តើចូលផ្ទាំងណាដើម្បីដាក់ Theme ពណ៌ស្អាត?',
+        storyEn: 'Sleepy Robot put light yellow text on a white slide! Which tab applies a clean, readable Slide Theme?',
+        chaosStyle: 'background: #ffffff; color: #fef08a;',
+        chaosKm: '<div class="text-xl font-bold">បទបង្ហាញប្រវត្តិសាស្ត្រខ្មែរ (អានមិនដាច់សោះ! 😵)</div>',
+        chaosEn: '<div class="text-xl font-bold">Invisible Yellow Text Slide (Ouch! 😵)</div>',
+        fixedStyle: 'background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #ffffff;',
+        fixedKm: '<div class="text-2xl font-bold mb-1">✨ បទបង្ហាញប្រវត្តិសាស្ត្រខ្មែរ</div><div class="text-sm text-blue-100">ផ្ទៃស្លាយពណ៌ខៀវចាស់ជាមួយអក្សរពណ៌សច្បាស់ត្រជាក់ភ្នែក!</div>',
+        fixedEn: '<div class="text-2xl font-bold mb-1">✨ Khmer History Presentation</div><div class="text-sm text-blue-100">High-contrast navy theme with crisp white text!</div>',
+        optionsKm: ['ផ្ទាំង Design (Design Themes)', 'ផ្ទាំង Audio (សំឡេង)', 'ផ្ទាំង Print (បោះពុម្ព)', 'ផ្ទាំង Zoom (ពង្រីក)'],
+        optionsEn: ['Design Tab (Themes)', 'Audio Tab', 'Print Menu', 'Zoom Slider'],
+        answer: 0,
+        hintKm: 'ផ្ទាំង Design មាន Themes និងពណ៌ផ្ទៃស្លាយស្រស់ស្អាតជាច្រើន។',
+        hintEn: 'The Design tab provides clean, high-contrast Slide Themes.',
+        expKm: 'ផ្ទាំង Design ជួយកំណត់ពណ៌ផ្ទៃ និងពុម្ពអក្សរស្លាយឱ្យមានស្តង់ដារ និងងាយស្រួលអាន។',
+        expEn: 'Design Themes instantly harmonize slide colors and fonts for clear readability.'
+      },
+      {
+        num: 16, course: 'ppt', ribbonId: 'prib-new',
+        titleKm: 'ការបន្ថែមស្លាយថ្មីយ៉ាងរហ័ស (Ctrl+M)',
+        titleEn: 'Add a New Slide (Ctrl+M)',
+        mascot: '🤖➕', mascotNameKm: 'មនុស្សយន្តងងុយគេង', mascotNameEn: 'Sleepy Presentation Robot',
+        storyKm: 'បទបង្ហាញមានតែ ១ ស្លាយគត់! តើត្រូវចុចផ្លូវកាត់មួយណាលើក្តារចុចដើម្បីបន្ថែម «ស្លាយថ្មី» (New Slide) ភ្លាមៗ?',
+        storyEn: 'The deck only has 1 slide! Which keyboard shortcut inserts a New Slide right away?',
+        chaosStyle: 'background: #fffbeb; color: #92400e;',
+        chaosKm: '<div class="text-base font-bold">📄 មានតែ ១ ស្លាយប៉ុណ្ណោះ... ខ្វះស្លាយមាតិកា និងសន្និដ្ឋាន!</div>',
+        chaosEn: '<div class="text-base font-bold">📄 Only 1 slide exists... missing content & conclusion slides!</div>',
+        fixedStyle: 'background: linear-gradient(135deg, #be185d, #ec4899); color: #ffffff;',
+        fixedKm: '<div class="text-2xl font-bold mb-1">➕ បានបន្ថែមស្លាយថ្មី (Ctrl + M) ភ្លាមៗ!</div><div class="text-sm text-pink-100">ស្លាយថ្មីលេចឡើងក្នុងបញ្ជីខាងឆ្វេងរួចរាល់!</div>',
+        fixedEn: '<div class="text-2xl font-bold mb-1">➕ New Slide Added Instantly (Ctrl + M)!</div><div class="text-sm text-pink-100">Ready for your next presentation topic!</div>',
+        optionsKm: ['Ctrl + M (បន្ថែមស្លាយថ្មី / New Slide)', 'Ctrl + N (បើកឯកសារថ្មីទាំងមូល)', 'Ctrl + E (តម្រឹមកណ្តាល)', 'Ctrl + U (គូសបន្ទាត់)'],
+        optionsEn: ['Ctrl + M (New Slide)', 'Ctrl + N (New Presentation File)', 'Ctrl + E (Center Align)', 'Ctrl + U (Underline)'],
+        answer: 0,
+        hintKm: 'នៅក្នុង PowerPoint ផ្លូវកាត់បង្កើតស្លាយថ្មីគឺ Ctrl + M (រីឯ Ctrl + N បង្កើត File ថ្មី)។',
+        hintEn: 'In PowerPoint, Ctrl + M adds a New Slide (while Ctrl + N creates a whole new file).',
+        expKm: 'Ctrl + M បន្ថែមស្លាយថ្មីបន្តពីស្លាយបច្ចុប្បន្នបានយ៉ាងលឿនដោយមិនបាច់ប្រើ Mouse។',
+        expEn: 'Ctrl + M inserts a new slide immediately after your current slide.'
+      },
+      {
+        num: 17, course: 'ppt', ribbonId: 'prib-insert',
+        titleKm: 'ការបញ្ចូលរូបភាព និងរូបតំណាង (Insert Pictures)',
+        titleEn: 'Insert Visuals & Icons (Insert Pictures)',
+        mascot: '🤖🖼️', mascotNameKm: 'មនុស្សយន្តងងុយគេង', mascotNameEn: 'Sleepy Presentation Robot',
+        storyKm: 'ស្លាយទី ៣ មានតែអក្សរវែងអន្លាយ ២០ បន្ទាត់ដូចសៀវភៅពុម្ព! តើគួរចូលផ្ទាំងណាដើម្បីបញ្ចូលរូបភាព និង Icons ឱ្យទាក់ទាញ?',
+        storyEn: 'Slide 3 is a boring wall of 20 lines of text! Which tab lets you insert Pictures and Icons?',
+        chaosStyle: 'background: #fef2f2; color: #7f1d1d;',
+        chaosKm: '<div class="text-xs leading-tight">អក្សរវែងៗពេញស្លាយ... ប្លាៗៗៗៗ... ទស្សនិកជនចាប់ផ្តើមស្ងាបហើយ 🥱...</div>',
+        chaosEn: '<div class="text-xs leading-tight">Wall of boring text... blah blah blah... audience yawning 🥱...</div>',
+        fixedStyle: 'background: linear-gradient(135deg, #0f766e, #14b8a6); color: #ffffff;',
+        fixedKm: '<div class="text-3xl mb-1">🖼️📊🌍</div><div class="text-lg font-bold">រូបភាពច្បាស់ៗ + រូបតំណាង Icons ៣ ចំណុច!</div>',
+        fixedEn: '<div class="text-3xl mb-1">🖼️📊🌍</div><div class="text-lg font-bold">Crisp Visuals + 3 Clean Icons!</div>',
+        optionsKm: ['ផ្ទាំង Insert (Pictures / Icons)', 'ផ្ទាំង Review (ពិនិត្យអក្ខរាវិរុទ្ធ)', 'ផ្ទាំង Help (ជំនួយ)', 'ផ្ទាំង File (ឯកសារ)'],
+        optionsEn: ['Insert Tab (Pictures / Icons)', 'Review Tab', 'Help Tab', 'File Tab'],
+        answer: 0,
+        hintKm: 'រាល់ការបញ្ចូលរូបភាព Icons Shapes និង SmartArt គឺស្ថិតនៅក្នុងផ្ទាំង Insert។',
+        hintEn: 'Pictures, Icons, Shapes, and SmartArt are all inside the Insert tab.',
+        expKm: 'ផ្ទាំង Insert ជួយជំនួសអក្សរវែងៗដោយរូបភាព និង Icons ដែលធ្វើឱ្យទស្សនិកជនឆាប់យល់។',
+        expEn: 'Replacing walls of text with visuals from the Insert tab makes slides memorable.'
+      },
+      {
+        num: 18, course: 'ppt', ribbonId: 'prib-trans',
+        titleKm: 'ការដាក់ចលនាឆ្លងកាត់រវាងស្លាយ (Transitions Tab)',
+        titleEn: 'Smooth Slide Transitions (Transitions Tab)',
+        mascot: '🤖✨', mascotNameKm: 'មនុស្សយន្តងងុយគេង', mascotNameEn: 'Sleepy Presentation Robot',
+        storyKm: 'ការប្តូរពីស្លាយទី ១ ទៅស្លាយទី ២ មើលទៅរឹងកំព្រឹសគ្មានចលនាសោះ! តើត្រូវប្រើផ្ទាំងណាដើម្បីដាក់ចលនាឆ្លងកាត់រវាងស្លាយ?',
+        storyEn: 'Switching from Slide 1 to Slide 2 feels abrupt! Which tab adds smooth movement BETWEEN slides?',
+        chaosStyle: 'background: #f1f5f9; color: #475569;',
+        chaosKm: '<div class="text-base font-bold">ស្លាយទី ១ ➔ [លោតផ្លោះភ្លាមៗ] ➔ ស្លាយទី ២</div>',
+        chaosEn: '<div class="text-base font-bold">Slide 1 ➔ [Sudden Jump] ➔ Slide 2</div>',
+        fixedStyle: 'background: linear-gradient(135deg, #6d28d9, #8b5cf6); color: #ffffff;',
+        fixedKm: '<div class="text-2xl font-bold mb-1 animate-slide-in">✨ ចលនាឆ្លងស្លាយយ៉ាងរលូន (Slide Transitions)!</div><div class="text-sm text-purple-100">មើលទៅដូចអ្នកជំនាញបទបង្ហាញពិតៗ!</div>',
+        fixedEn: '<div class="text-2xl font-bold mb-1 animate-slide-in">✨ Smooth Slide Transition!</div><div class="text-sm text-purple-100">Seamless visual flow from slide to slide!</div>',
+        optionsKm: ['ផ្ទាំង Transitions', 'ផ្ទាំង Mailings', 'ផ្ទាំង Formulas', 'ផ្ទាំង References'],
+        optionsEn: ['Transitions Tab', 'Mailings Tab', 'Formulas Tab', 'References Tab'],
+        answer: 0,
+        hintKm: 'ចលនាប្តូរពីស្លាយមួយទៅស្លាយមួយទៀតហៅថា Transitions។',
+        hintEn: 'Effects that occur when moving from one slide to the next are called Transitions.',
+        expKm: 'ផ្ទាំង Transitions បង្កើតចលនាផ្លាស់ប្តូរស្លាយដូចជា Fade, Push ឬ Wipe យ៉ាងរលូន។',
+        expEn: 'Transitions control how one slide exits and the next slide enters the screen.'
+      },
+      {
+        num: 19, course: 'ppt', ribbonId: 'prib-anim',
+        titleKm: 'ការកំណត់ចលនាឱ្យចំណុចសំខាន់ៗ (Animations Tab)',
+        titleEn: 'Animate Key Bullet Points (Animations Tab)',
+        mascot: '🤖🎯', mascotNameKm: 'មនុស្សយន្តងងុយគេង', mascotNameEn: 'Sleepy Presentation Robot',
+        storyKm: 'ចំណុចទាំង ៣ ក្នុងស្លាយលោតចេញមកព្រមគ្នារញ៉េរញ៉ៃ! តើប្រើផ្ទាំងណាដើម្បីកំណត់ចលនាឱ្យអក្សរ ឬរូបភាពនីមួយៗលេចចេញម្តងមួយៗ?',
+        storyEn: 'All 3 bullet points appear at once! Which tab animates individual text or icons one by one?',
+        chaosStyle: 'background: #fef3c7; color: #92400e;',
+        chaosKm: '<div class="text-base font-bold">💥 ចំណុចទាំង ៣ លោតជាន់គ្នាក្នុងពេលតែមួយ!</div>',
+        chaosEn: '<div class="text-base font-bold">💥 All 3 bullet points pop up at the exact same second!</div>',
+        fixedStyle: 'background: linear-gradient(135deg, #0369a1, #0ea5e9); color: #ffffff;',
+        fixedKm: '<div class="text-2xl font-bold mb-1 animate-slide-in">🎯 ចលនាតាមលំដាប់លំដោយ (Animations)!</div><div class="text-sm text-sky-100">ចំណុចទី ១ ➔ ចំណុចទី ២ ➔ ចំណុចទី ៣ យ៉ាងច្បាស់លាស់!</div>',
+        fixedEn: '<div class="text-2xl font-bold mb-1 animate-slide-in">🎯 Step-by-Step Object Animations!</div><div class="text-sm text-sky-100">Point 1 ➔ Point 2 ➔ Point 3 revealed smoothly!</div>',
+        optionsKm: ['ផ្ទាំង Animations', 'ផ្ទាំង Table Layout', 'ផ្ទាំង Print Preview', 'ផ្ទាំង Macros'],
+        optionsEn: ['Animations Tab', 'Table Layout Tab', 'Print Preview', 'Macros Menu'],
+        answer: 0,
+        hintKm: 'ចលនាសម្រាប់វត្ថុនៅខាងក្នុងស្លាយ (អក្សរ រូបភាព) គឺស្ថិតក្នុងផ្ទាំង Animations។',
+        hintEn: 'Animating elements inside a slide is controlled in the Animations tab.',
+        expKm: 'ផ្ទាំង Animations អនុញ្ញាតឱ្យអ្នកបង្ហាញចំណុចនីមួយៗម្តងមួយៗតាមការពន្យល់របស់អ្នក។',
+        expEn: 'Animations let you reveal bullet points one at a time as you speak.'
+      },
+      {
+        num: 20, course: 'ppt', ribbonId: 'prib-show',
+        titleKm: 'បញ្ចាំងស្លាយពេញអេក្រង់ចាប់ផ្តើមពីស្លាយទី ១ (F5)',
+        titleEn: 'Start Fullscreen Slideshow (F5)',
+        mascot: '🤖🎤', mascotNameKm: 'មនុស្សយន្តងងុយគេង', mascotNameEn: 'Sleepy Presentation Robot',
+        storyKm: 'លំហាត់ទី ២០ ចុងក្រោយ! ស្លាយទាំងអស់រួចរាល់ហើយ! តើត្រូវចុចគ្រាប់ចុចមួយណាលើក្តារចុចដើម្បីបញ្ចាំងស្លាយពេញអេក្រង់ (Slide Show)?',
+        storyEn: 'Exercise 20 Finale! Your deck is ready! Which keyboard key starts the fullscreen Slide Show from Slide 1?',
+        chaosStyle: 'background: #e2e8f0; color: #334155;',
+        chaosKm: '<div class="text-base font-bold">🖥️ កំពុងជាប់នៅក្នុងផ្ទាំងកែសម្រួល... មិនទាន់ពេញអេក្រង់ទេ!</div>',
+        chaosEn: '<div class="text-base font-bold">🖥️ Still stuck in editor view... not fullscreen yet!</div>',
+        fixedStyle: 'background: linear-gradient(135deg, #D24726, #f97316); color: #ffffff;',
+        fixedKm: '<div class="text-2xl font-bold mb-1">🎬 កំពុងបញ្ចាំងស្លាយពេញអេក្រង់ (F5 Slide Show)!</div><div class="text-sm text-orange-100">🏆 អបអរសាទរអ្នកបញ្ចប់បេសកកម្មទាំង ២០ លំហាត់!</div>',
+        fixedEn: '<div class="text-2xl font-bold mb-1">🎬 Fullscreen Slide Show Active (F5)!</div><div class="text-sm text-orange-100">🏆 All 20 Office Quest exercises completed!</div>',
+        optionsKm: ['គ្រាប់ចុច F5', 'គ្រាប់ចុច ESC', 'គ្រាប់ចុច Backspace', 'គ្រាប់ចុច Tab'],
+        optionsEn: ['F5 Key', 'ESC Key', 'Backspace Key', 'Tab Key'],
+        answer: 0,
+        hintKm: 'ចុចគ្រាប់ចុច F5 នៅជួរខាងលើបង្អស់នៃក្តារចុច (រីឯ ESC ប្រើសម្រាប់ចាកចេញ)។',
+        hintEn: 'Press F5 at the top of your keyboard (ESC exits the slideshow).',
+        expKm: 'F5 ចាប់ផ្តើមបញ្ចាំងស្លាយពេញអេក្រង់ពីស្លាយទី ១ ភ្លាមៗ! អបអរសាទរអ្នកបញ្ចប់វគ្គសិក្សា Office ទាំង ២០ លំហាត់!',
+        expEn: 'F5 launches your presentation fullscreen from Slide 1! Congratulations on completing all 20 exercises!'
+      }
+    ];
+
+    /* ---------------------------------------------------------
+       5. STATE & LOCALSTORAGE PERSISTENCE
+    ---------------------------------------------------------- */
+    const STORAGE_KEY = 'office_3_courses_quest_20_v1';
+
+    const state = {
+      currentIndex: 0, // 0..19
+      filter: 'all', // 'all' | 'word' | 'excel' | 'ppt'
+      xp: 0,
+      streak: 0,
+      completed: [] // array of exercise numbers 1..20
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.xp = parsed.xp || 0;
+          state.streak = parsed.streak || 0;
+          state.completed = Array.isArray(parsed.completed) ? parsed.completed : [];
+          if (typeof parsed.currentIndex === 'number' && parsed.currentIndex >= 0 && parsed.currentIndex < 20) {
+            state.currentIndex = parsed.currentIndex;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentIndex: state.currentIndex,
+          xp: state.xp,
+          streak: state.streak,
+          completed: state.completed
+        }));
+      } catch (e) {}
+    }
+
+    function openResetConfirm() {
+      sfx.click();
+      document.getElementById('resetConfirmBanner').classList.remove('hidden');
+    }
+
+    function closeResetConfirm() {
+      sfx.click();
+      document.getElementById('resetConfirmBanner').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      sfx.click();
+      state.xp = 0;
+      state.streak = 0;
+      state.completed = [];
+      state.currentIndex = 0;
+      state.filter = 'all';
+      saveState();
+      document.getElementById('resetConfirmBanner').classList.add('hidden');
+      document.getElementById('grandVictoryBanner').classList.add('hidden');
+      setCourseFilter('all');
+      updateTopHUD();
+      renderCurrentExercise();
+    }
+
+    /* ---------------------------------------------------------
+       6. TOP HUD & 20-NODE PROGRESS MAP RENDERING
+    ---------------------------------------------------------- */
+    function updateTopHUD() {
+      const totalDone = state.completed.length;
+      const wDone = EXERCISES.filter(e => e.course === 'word' && state.completed.includes(e.num)).length;
+      const xDone = EXERCISES.filter(e => e.course === 'excel' && state.completed.includes(e.num)).length;
+      const pDone = EXERCISES.filter(e => e.course === 'ppt' && state.completed.includes(e.num)).length;
+
+      document.getElementById('hudXp').textContent = state.xp;
+      document.getElementById('hudStreak').textContent = state.streak;
+      document.getElementById('hudCount').textContent = `${totalDone}/20`;
+
+      const stars = totalDone >= 20 ? '⭐⭐⭐' : totalDone >= 10 ? '⭐⭐☆' : totalDone >= 1 ? '⭐☆☆' : '☆☆☆';
+      document.getElementById('hudStars').textContent = stars;
+
+      document.getElementById('badgeWordCount').textContent = `Word: ${wDone}/7`;
+      document.getElementById('badgeExcelCount').textContent = `Excel: ${xDone}/7`;
+      document.getElementById('badgePptCount').textContent = `PPT: ${pDone}/6`;
+      document.getElementById('mapPercentText').textContent = `${Math.round((totalDone / 20) * 100)}%`;
+
+      renderNodeMap();
+    }
+
+    function setCourseFilter(filterName) {
+      sfx.click();
+      state.filter = filterName;
+
+      // Update tab visual states
+      const tabs = {
+        all: { el: document.getElementById('tab-all'), active: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-800 text-white', idle: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700' },
+        word: { el: document.getElementById('tab-word'), active: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#2B579A] text-white', idle: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-blue-50 text-[#2B579A] border border-[#2B579A]/30' },
+        excel: { el: document.getElementById('tab-excel'), active: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#217346] text-white', idle: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-50 text-[#217346] border border-[#217346]/30' },
+        ppt: { el: document.getElementById('tab-ppt'), active: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-[#D24726] text-white', idle: 'btn-arcade px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-orange-50 text-[#D24726] border border-[#D24726]/30' }
+      };
+
+      Object.keys(tabs).forEach(k => {
+        tabs[k].el.className = k === filterName ? tabs[k].active : tabs[k].idle;
+      });
+
+      // Jump to first exercise of selected course if current isn't in that filter
+      if (filterName !== 'all' && EXERCISES[state.currentIndex].course !== filterName) {
+        const firstIdx = EXERCISES.findIndex(e => e.course === filterName);
+        if (firstIdx !== -1) state.currentIndex = firstIdx;
+      }
+
+      renderNodeMap();
+      renderCurrentExercise();
+    }
+
+    function renderNodeMap() {
+      const container = document.getElementById('nodeMapContainer');
+      container.innerHTML = '';
+
+      EXERCISES.forEach((ex, idx) => {
+        const isDone = state.completed.includes(ex.num);
+        const isCurrent = idx === state.currentIndex;
+        const isDimmed = state.filter !== 'all' && ex.course !== state.filter;
+
+        const courseColor = ex.course === 'word' ? '#2B579A' : ex.course === 'excel' ? '#217346' : '#D24726';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = isDone ? `✓${ex.num}` : `${ex.num}`;
+        btn.title = currentLang === 'km' ? ex.titleKm : ex.titleEn;
+
+        if (isCurrent) {
+          btn.style.backgroundColor = courseColor;
+          btn.className = 'py-1.5 px-1 rounded-xl text-white font-bold text-xs shadow ring-2 ring-offset-1 ring-slate-900 transition-transform scale-105';
+        } else if (isDone) {
+          btn.className = `py-1.5 px-1 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-400 font-bold text-xs ${isDimmed ? 'opacity-35' : ''}`;
+        } else {
+          btn.className = `py-1.5 px-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs ${isDimmed ? 'opacity-35' : ''}`;
+        }
+
+        btn.addEventListener('click', () => {
+          sfx.click();
+          state.currentIndex = idx;
+          saveState();
+          renderNodeMap();
+          renderCurrentExercise();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    /* ---------------------------------------------------------
+       7. RENDER CURRENT EXERCISE (WORD, EXCEL, OR POWERPOINT)
+    ---------------------------------------------------------- */
+    function renderCurrentExercise() {
+      const ex = EXERCISES[state.currentIndex];
+      const isKm = currentLang === 'km';
+      const isDone = state.completed.includes(ex.num);
+
+      const stageCard = document.getElementById('exerciseStageCard');
+      const appIcon = document.getElementById('courseAppIcon');
+      const badgeLabel = document.getElementById('courseBadgeLabel');
+      const storyBox = document.getElementById('storyBannerBox');
+      const mascotTag = document.getElementById('mascotNameTag');
+
+      // Theme styling per course
+      if (ex.course === 'word') {
+        stageCard.className = 'view-enter bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-[#2B579A]/40 space-y-6';
+        appIcon.className = 'w-12 h-12 rounded-2xl bg-[#2B579A] text-white text-2xl font-bold flex items-center justify-center shadow shrink-0';
+        appIcon.textContent = 'W';
+        badgeLabel.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-[#2B579A]';
+        badgeLabel.textContent = isKm ? 'វគ្គទី ១៖ Microsoft Word (១-៧)' : 'Course 1: Microsoft Word (1-7)';
+        storyBox.className = 'p-4 sm:p-5 rounded-2xl bg-blue-50/90 border border-blue-200 flex items-start gap-4';
+        mascotTag.className = 'px-2.5 py-0.5 rounded-md bg-[#2B579A] text-white text-xs font-bold';
+      } else if (ex.course === 'excel') {
+        stageCard.className = 'view-enter bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-[#217346]/40 space-y-6';
+        appIcon.className = 'w-12 h-12 rounded-2xl bg-[#217346] text-white text-2xl font-bold flex items-center justify-center shadow shrink-0';
+        appIcon.textContent = 'X';
+        badgeLabel.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#217346]';
+        badgeLabel.textContent = isKm ? 'វគ្គទី ២៖ Microsoft Excel (៨-១៤)' : 'Course 2: Microsoft Excel (8-14)';
+        storyBox.className = 'p-4 sm:p-5 rounded-2xl bg-emerald-50/90 border border-emerald-200 flex items-start gap-4';
+        mascotTag.className = 'px-2.5 py-0.5 rounded-md bg-[#217346] text-white text-xs font-bold';
+      } else {
+        stageCard.className = 'view-enter bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-[#D24726]/40 space-y-6';
+        appIcon.className = 'w-12 h-12 rounded-2xl bg-[#D24726] text-white text-2xl font-bold flex items-center justify-center shadow shrink-0';
+        appIcon.textContent = 'P';
+        badgeLabel.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-[#D24726]';
+        badgeLabel.textContent = isKm ? 'វគ្គទី ៣៖ Microsoft PowerPoint (១៥-២០)' : 'Course 3: Microsoft PowerPoint (15-20)';
+        storyBox.className = 'p-4 sm:p-5 rounded-2xl bg-orange-50/90 border border-orange-200 flex items-start gap-4';
+        mascotTag.className = 'px-2.5 py-0.5 rounded-md bg-[#D24726] text-white text-xs font-bold';
+      }
+
+      document.getElementById('exerciseStepLabel').textContent = isKm
+        ? `លំហាត់ទី ${ex.num} / ២០`
+        : `Exercise ${ex.num} of 20`;
+      document.getElementById('exerciseTitleText').textContent = isKm ? ex.titleKm : ex.titleEn;
+      document.getElementById('mascotAvatar').textContent = ex.mascot;
+      mascotTag.textContent = isKm ? ex.mascotNameKm : ex.mascotNameEn;
+      document.getElementById('storyPromptText').textContent = isKm ? ex.storyKm : ex.storyEn;
+
+      const solvedPill = document.getElementById('solvedPill');
+      if (isDone) solvedPill.classList.remove('hidden');
+      else solvedPill.classList.add('hidden');
+
+      const hintDrawer = document.getElementById('hintDrawer');
+      hintDrawer.classList.add('hidden');
+      hintDrawer.textContent = `💡 ${isKm ? ex.hintKm : ex.hintEn}`;
+
+      document.getElementById('feedbackBanner').classList.add('hidden');
+
+      // Toggle simulator visibility
+      document.getElementById('simWordArea').classList.add('hidden');
+      document.getElementById('simExcelArea').classList.add('hidden');
+      document.getElementById('simPptArea').classList.add('hidden');
+
+      if (ex.course === 'word') renderWordSimulator(ex, isKm, isDone);
+      else if (ex.course === 'excel') renderExcelSimulator(ex, isKm, isDone);
+      else renderPptSimulator(ex, isKm, isDone);
+    }
+
+    function toggleHintBox() {
+      sfx.click();
+      document.getElementById('hintDrawer').classList.toggle('hidden');
+    }
+
+    function markSolved(exNum) {
+      if (!state.completed.includes(exNum)) {
+        state.completed.push(exNum);
+        state.streak++;
+        const bonus = Math.min(50, (state.streak - 1) * 10);
+        const gained = 100 + bonus;
+        state.xp += gained;
+        saveState();
+        updateTopHUD();
+        document.getElementById('solvedPill').classList.remove('hidden');
+
+        if (state.completed.length === 20) {
+          sfx.grandWin();
+          launchConfetti(130);
+          document.getElementById('grandVictoryBanner').classList.remove('hidden');
+        }
+        return gained;
+      }
+      return 0;
+    }
+
+    function showFeedback(isCorrect, gainedXp, explanationText) {
+      const isKm = currentLang === 'km';
+      const banner = document.getElementById('feedbackBanner');
+      const titleEl = document.getElementById('feedbackTitle');
+      const expEl = document.getElementById('feedbackExplanation');
+
+      if (isCorrect) {
+        const xpTag = gainedXp > 0 ? ` (+${gainedXp} XP)` : '';
+        banner.className = 'p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+        titleEl.textContent = `🎉 ${isKm ? 'អស្ចារ្យ! ចម្លើយត្រឹមត្រូវ' : 'Awesome! Correct Answer'}${xpTag}`;
+        expEl.textContent = explanationText;
+      } else {
+        banner.className = 'p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4';
+        titleEl.textContent = `❌ ${isKm ? 'មិនទាន់ត្រឹមត្រូវទេ សូមពិនិត្យការពន្យល់៖' : 'Not quite right — check the explanation:'}`;
+        expEl.textContent = explanationText;
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function prevExercise() {
+      sfx.click();
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
+        renderNodeMap();
+        renderCurrentExercise();
+      }
+    }
+
+    function nextExercise() {
+      sfx.click();
+      if (state.currentIndex + 1 < EXERCISES.length) {
+        state.currentIndex++;
+        saveState();
+        renderNodeMap();
+        renderCurrentExercise();
+      } else {
+        launchConfetti(100);
+        document.getElementById('grandVictoryBanner').classList.remove('hidden');
+        document.getElementById('grandVictoryBanner').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    /* ---------------------------------------------------------
+       8. SIMULATOR A: WORD RENDER & CHOICE HANDLER
+    ---------------------------------------------------------- */
+    function renderWordSimulator(ex, isKm, isDone) {
+      document.getElementById('simWordArea').classList.remove('hidden');
+
+      // Highlight active ribbon button
+      ['rib-save', 'rib-undo', 'rib-bold', 'rib-center', 'rib-select', 'rib-copy', 'rib-find'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = id === ex.ribbonId
+          ? 'px-2 py-1 rounded border-2 border-[#2B579A] bg-blue-100 text-[#2B579A] font-bold'
+          : 'px-2 py-1 rounded border border-slate-300 bg-white';
+      });
+
+      const statusChip = document.getElementById('wordStatusChip');
+      const pageContent = document.getElementById('wordPageContent');
+
+      if (isDone) {
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500 text-white font-bold text-[11px]';
+        statusChip.textContent = isKm ? '✅ បានជួសជុលរួចរាល់' : '✅ Rescued!';
+        pageContent.innerHTML = isKm ? ex.fixedKm : ex.fixedEn;
+      } else {
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-bold text-[11px]';
+        statusChip.textContent = isKm ? '⚠️ ត្រូវការជួសជុល' : '⚠️ Needs Rescue';
+        pageContent.innerHTML = isKm ? ex.brokenKm : ex.brokenEn;
+      }
+
+      const grid = document.getElementById('wordOptionsGrid');
+      grid.innerHTML = '';
+      const opts = isKm ? ex.optionsKm : ex.optionsEn;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      opts.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `word-choice-${idx}`;
+        btn.className = isDone && idx === ex.answer
+          ? 'p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-bold text-emerald-950 flex items-center gap-3'
+          : 'btn-arcade p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-[#2B579A] text-left font-bold text-slate-800 flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-blue-100 text-[#2B579A] font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${label}</span>
+        `;
+        btn.addEventListener('click', () => handleWordOption(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleWordOption(selectedIdx) {
+      const ex = EXERCISES[state.currentIndex];
+      const isCorrect = selectedIdx === ex.answer;
+      const isKm = currentLang === 'km';
+
+      ex.optionsKm.forEach((_, idx) => {
+        const btn = document.getElementById(`word-choice-${idx}`);
+        btn.disabled = true;
+        if (idx === ex.answer) {
+          btn.className = 'p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-bold text-emerald-950 flex items-center gap-3';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'p-4 rounded-2xl bg-rose-100 border-2 border-rose-500 text-left font-bold text-rose-950 flex items-center gap-3';
+        } else {
+          btn.className = 'p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 text-left text-slate-400 flex items-center gap-3 opacity-70';
+        }
+      });
+
+      if (isCorrect) {
+        sfx.success();
+        const gained = markSolved(ex.num);
+        const statusChip = document.getElementById('wordStatusChip');
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500 text-white font-bold text-[11px]';
+        statusChip.textContent = isKm ? '✅ បានជួសជុលរួចរាល់' : '✅ Rescued!';
+        document.getElementById('wordPageContent').innerHTML = isKm ? ex.fixedKm : ex.fixedEn;
+        showFeedback(true, gained, isKm ? ex.expKm : ex.expEn);
+      } else {
+        sfx.wrong();
+        state.streak = 0;
+        saveState();
+        updateTopHUD();
+        showFeedback(false, 0, isKm ? ex.expKm : ex.expEn);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       9. SIMULATOR B: EXCEL A1:E7 GRID & fx FORMULA BAR
+    ---------------------------------------------------------- */
+    function normalizeFormula(str) {
+      return str.trim().replace(/\s+/g, '').toUpperCase();
+    }
+
+    function renderExcelSimulator(ex, isKm, isDone) {
+      document.getElementById('simExcelArea').classList.remove('hidden');
+
+      const statusChip = document.getElementById('excelStatusChip');
+      statusChip.className = isDone
+        ? 'px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-bold text-[11px]'
+        : 'px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 font-bold text-[11px]';
+      statusChip.textContent = isDone
+        ? (isKm ? '✅ គណនាត្រឹមត្រូវ' : '✅ Formula Verified')
+        : (isKm ? '🧮 រង់ចាំរូបមន្ត' : '🧮 Enter Formula');
+
+      document.getElementById('excelActiveCellBadge').textContent = ex.targetCell;
+      const inputEl = document.getElementById('excelFormulaInput');
+      inputEl.value = isDone ? ex.accepted[0] : '';
+      inputEl.placeholder = ex.accepted[0];
+
+      // Build A1:E7 table
+      const tbody = document.getElementById('excelGridBody');
+      tbody.innerHTML = '';
+
+      // Row 1 Headers
+      const hdrs = isKm ? ex.headersKm : ex.headersEn;
+      const tr1 = document.createElement('tr');
+      tr1.innerHTML = `
+        <td class="border border-slate-300 bg-slate-100 font-bold text-slate-600 py-1.5">1</td>
+        ${hdrs.map(h => `<td class="border border-slate-300 bg-emerald-50 font-bold text-[#14532d] py-1.5 px-2">${h}</td>`).join('')}
+      `;
+      tbody.appendChild(tr1);
+
+      // Rows 2..6 Data
+      const rows = isKm ? ex.rowsKm : ex.rowsEn;
+      rows.forEach((rowVals, rIdx) => {
+        const rowNum = rIdx + 2;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="border border-slate-300 bg-slate-100 font-bold text-slate-600 py-1.5">${rowNum}</td>
+          ${rowVals.map((val, cIdx) => {
+            const coord = `${['A', 'B', 'C', 'D', 'E'][cIdx]}${rowNum}`;
+            const isTarget = coord === ex.targetCell;
+            const displayVal = isTarget ? (isDone ? ex.liveResult : '?') : (val === '' ? (isKm ? '(ទទេ)' : '(blank)') : val);
+            const cellClass = isTarget
+              ? (isDone ? 'border-2 border-emerald-600 bg-emerald-200 py-1.5 px-2 font-extrabold text-emerald-950' : 'border-2 border-[#217346] bg-yellow-100 py-1.5 px-2 font-extrabold text-[#217346]')
+              : (val === '' ? 'border border-slate-300 bg-amber-50/70 py-1.5 px-2 text-slate-400 italic' : 'border border-slate-300 py-1.5 px-2 text-slate-800 hover:bg-slate-50 cursor-pointer');
+            return `<td id="excel-cell-${coord}" onclick="selectExcelCell('${coord}')" class="${cellClass}">${displayVal}</td>`;
+          }).join('')}
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Row 7 Summary Row (when hasRow7 is true)
+      if (ex.hasRow7) {
+        const tr7 = document.createElement('tr');
+        const targetCol = ex.targetCell.replace(/[0-9]/g, '');
+        tr7.innerHTML = `
+          <td class="border border-slate-300 bg-slate-100 font-bold text-slate-600 py-1.5">7</td>
+          ${['A', 'B', 'C', 'D', 'E'].map(col => {
+            const coord = `${col}7`;
+            if (col === targetCol) {
+              const displayVal = isDone ? ex.liveResult : '?';
+              const cellClass = isDone
+                ? 'border-2 border-emerald-600 bg-emerald-200 py-1.5 px-2 font-extrabold text-emerald-950'
+                : 'border-2 border-[#217346] bg-yellow-100 py-1.5 px-2 font-extrabold text-[#217346]';
+              return `<td id="excel-cell-${coord}" onclick="selectExcelCell('${coord}')" class="${cellClass}">${displayVal}</td>`;
+            }
+            const lbl = (col === 'A' && targetCol !== 'A') ? (isKm ? ex.row7LabelKm : ex.row7LabelEn) : '';
+            return `<td onclick="selectExcelCell('${coord}')" class="border border-slate-300 bg-slate-50 py-1.5 px-2 font-bold text-slate-600 text-xs cursor-pointer">${lbl}</td>`;
+          }).join('')}
+        `;
+        tbody.appendChild(tr7);
+      }
+
+      // Render quick-insert formula chips
+      const chipsGrid = document.getElementById('excelChipsGrid');
+      chipsGrid.innerHTML = '';
+      ex.chips.forEach(chip => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-arcade p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-[#217346] text-left font-mono-code font-bold text-slate-800 flex items-center gap-3 text-xs sm:text-sm';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-emerald-100 text-[#217346] font-serif italic font-bold flex items-center justify-center shrink-0">fx</span>
+          <span>${chip}</span>
+        `;
+        btn.addEventListener('click', () => {
+          sfx.click();
+          inputEl.value = chip;
+          runExcelFormula();
+        });
+        chipsGrid.appendChild(btn);
+      });
+    }
+
+    function selectExcelCell(coord) {
+      sfx.click();
+      document.getElementById('excelActiveCellBadge').textContent = coord;
+    }
+
+    function runExcelFormula() {
+      const ex = EXERCISES[state.currentIndex];
+      const raw = document.getElementById('excelFormulaInput').value;
+      const norm = normalizeFormula(raw);
+      const isKm = currentLang === 'km';
+
+      if (!norm) {
+        sfx.wrong();
+        return;
+      }
+
+      const isCorrect = ex.accepted.map(a => normalizeFormula(a)).includes(norm);
+      const cellEl = document.getElementById(`excel-cell-${ex.targetCell}`);
+
+      if (isCorrect) {
+        sfx.success();
+        const gained = markSolved(ex.num);
+        const statusChip = document.getElementById('excelStatusChip');
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-bold text-[11px]';
+        statusChip.textContent = isKm ? '✅ គណនាត្រឹមត្រូវ' : '✅ Formula Verified';
+
+        if (cellEl) {
+          cellEl.textContent = ex.liveResult;
+          cellEl.className = 'border-2 border-emerald-600 bg-emerald-200 py-1.5 px-2 font-extrabold text-emerald-950 text-base';
+        }
+        showFeedback(true, gained, isKm ? ex.expKm : ex.expEn);
+      } else {
+        sfx.wrong();
+        state.streak = 0;
+        saveState();
+        updateTopHUD();
+
+        if (cellEl && !state.completed.includes(ex.num)) {
+          cellEl.textContent = '#ERROR!';
+          cellEl.className = 'border-2 border-rose-600 bg-rose-200 py-1.5 px-2 font-extrabold text-rose-900';
+        }
+        showFeedback(false, 0, isKm ? ex.expKm : ex.expEn);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       10. SIMULATOR C: POWERPOINT LIVE SLIDE DECK & THUMBNAILS
+    ---------------------------------------------------------- */
+    function renderPptSimulator(ex, isKm, isDone) {
+      document.getElementById('simPptArea').classList.remove('hidden');
+
+      // Highlight active PowerPoint ribbon tool
+      ['prib-design', 'prib-new', 'prib-insert', 'prib-trans', 'prib-anim', 'prib-show'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = id === ex.ribbonId
+          ? 'px-2 py-1 rounded bg-[#D24726] text-white border border-orange-300 font-bold'
+          : 'px-2 py-1 rounded bg-slate-700 border border-slate-600';
+      });
+
+      // Render thumbnail strip for Exercises 15..20
+      const pptExercises = EXERCISES.filter(e => e.course === 'ppt');
+      const thumbsList = document.getElementById('pptThumbsList');
+      thumbsList.innerHTML = '';
+
+      pptExercises.forEach((pItem, idx) => {
+        const pDone = state.completed.includes(pItem.num);
+        const isCurr = pItem.num === ex.num;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isCurr
+          ? 'px-3 py-2 rounded-xl border-2 border-[#D24726] bg-orange-50 text-left text-xs font-bold text-[#D24726] shrink-0 flex items-center justify-between gap-2'
+          : 'px-3 py-2 rounded-xl border border-slate-600 bg-slate-800 text-left text-xs font-semibold text-slate-200 shrink-0 flex items-center justify-between gap-2';
+        btn.innerHTML = `<span>${isKm ? `ស្លាយ ${idx + 1}` : `Slide ${idx + 1}`}</span><span>${pDone ? '🌟' : '💥'}</span>`;
+        btn.addEventListener('click', () => {
+          sfx.click();
+          state.currentIndex = EXERCISES.findIndex(e => e.num === pItem.num);
+          saveState();
+          renderNodeMap();
+          renderCurrentExercise();
+        });
+        thumbsList.appendChild(btn);
+      });
+
+      const statusChip = document.getElementById('pptStatusChip');
+      const slideCanvas = document.getElementById('pptSlideCanvas');
+
+      if (isDone) {
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-bold text-[11px]';
+        statusChip.textContent = isKm ? '🌟 ស្លាយស្តង់ដារ' : '🌟 Superstar Slide';
+        slideCanvas.setAttribute('style', ex.fixedStyle);
+        slideCanvas.classList.remove('animate-chaos');
+        slideCanvas.innerHTML = isKm ? ex.fixedKm : ex.fixedEn;
+      } else {
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 font-bold text-[11px]';
+        statusChip.textContent = isKm ? '💥 ស្លាយរញ៉េរញ៉ៃ' : '💥 Disaster Slide';
+        slideCanvas.setAttribute('style', ex.chaosStyle);
+        slideCanvas.classList.add('animate-chaos');
+        slideCanvas.innerHTML = isKm ? ex.chaosKm : ex.chaosEn;
+      }
+
+      const grid = document.getElementById('pptOptionsGrid');
+      grid.innerHTML = '';
+      const opts = isKm ? ex.optionsKm : ex.optionsEn;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      opts.forEach((label, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `ppt-choice-${idx}`;
+        btn.className = isDone && idx === ex.answer
+          ? 'p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-bold text-emerald-950 flex items-center gap-3'
+          : 'btn-arcade p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-[#D24726] text-left font-bold text-slate-800 flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-orange-100 text-[#D24726] font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span>${label}</span>
+        `;
+        btn.addEventListener('click', () => handlePptOption(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handlePptOption(selectedIdx) {
+      const ex = EXERCISES[state.currentIndex];
+      const isCorrect = selectedIdx === ex.answer;
+      const isKm = currentLang === 'km';
+
+      ex.optionsKm.forEach((_, idx) => {
+        const btn = document.getElementById(`ppt-choice-${idx}`);
+        btn.disabled = true;
+        if (idx === ex.answer) {
+          btn.className = 'p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-left font-bold text-emerald-950 flex items-center gap-3';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'p-4 rounded-2xl bg-rose-100 border-2 border-rose-500 text-left font-bold text-rose-950 flex items-center gap-3';
+        } else {
+          btn.className = 'p-4 rounded-2xl bg-slate-50 border-2 border-slate-200 text-left text-slate-400 flex items-center gap-3 opacity-70';
+        }
+      });
+
+      if (isCorrect) {
+        sfx.success();
+        const gained = markSolved(ex.num);
+        const statusChip = document.getElementById('pptStatusChip');
+        const slideCanvas = document.getElementById('pptSlideCanvas');
+        statusChip.className = 'px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 font-bold text-[11px]';
+        statusChip.textContent = isKm ? '🌟 ស្លាយស្តង់ដារ' : '🌟 Superstar Slide';
+        slideCanvas.classList.remove('animate-chaos');
+        slideCanvas.setAttribute('style', ex.fixedStyle);
+        slideCanvas.innerHTML = isKm ? ex.fixedKm : ex.fixedEn;
+
+        // Refresh thumbnail stars
+        renderNodeMap();
+        showFeedback(true, gained, isKm ? ex.expKm : ex.expEn);
+      } else {
+        sfx.wrong();
+        state.streak = 0;
+        saveState();
+        updateTopHUD();
+        showFeedback(false, 0, isKm ? ex.expKm : ex.expEn);
+      }
+    }
+
+    // Boot Application on Page Load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTranslations();
+      if (state.completed.length === 20) {
+        document.getElementById('grandVictoryBanner').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
